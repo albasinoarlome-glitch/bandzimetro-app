@@ -1,10 +1,26 @@
 {
+  "id": "/bandzimetro-app/",
   "name": "Bandzimetro Serviços e Vendas",
   "short_name": "Bandzimetro",
   "description": "Soluções Elétricas Residenciais, Industriais, Automação, Geradores, Fotovoltaicos e Segurança Eletrónica — Xai-Xai, Gaza.",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#0f172a",
-  "lang": "pt"
+  "lang": "pt",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
 }
