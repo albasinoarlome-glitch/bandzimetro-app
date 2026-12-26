@@ -79,6 +79,7 @@ function readDB() {
 
 function writeDB(data) {
   fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+  if (typeof notifyClients === 'function') notifyClients('update');
 }
 
 function parseBody(req) {
@@ -114,6 +115,14 @@ const MIME = {
   '.svg': 'image/svg+xml'
 };
 
+const sseClients = new Set();
+function notifyClients(type) {
+  const payload = `data: ${JSON.stringify({ type, ts: Date.now() })}\n\n`;
+  for (const res of sseClients) {
+    try { res.write(payload); } catch { sseClients.delete(res); }
+  }
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const pathname = url.pathname;
@@ -128,6 +137,19 @@ const server = http.createServer(async (req, res) => {
   }
 
   // API Routes
+  if (pathname === '/api/events' && req.method === 'GET') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      'Connection': 'keep-alive',
+      'Access-Control-Allow-Origin': '*'
+    });
+    res.write('data: {"type":"connected"}\n\n');
+    sseClients.add(res);
+    req.on('close', () => sseClients.delete(res));
+    return;
+  }
+
   if (pathname === '/api/health' && req.method === 'GET') {
     return sendJSON(res, 200, { ok: true, service: 'Bandzimetro Plataforma' });
   }

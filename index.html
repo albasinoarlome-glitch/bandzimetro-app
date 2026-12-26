@@ -576,16 +576,39 @@
     let TICKETS_CACHE = [];
     let ORDERS_CACHE = [];
 
+    function startRealtimeSync() {
+      const syncNow = async () => {
+        await refreshFromAPI();
+        renderTeamBoard();
+        renderAdminTickets();
+        renderAdminOrders();
+      };
+      if (window.EventSource) {
+        const es = new EventSource('/api/events');
+        es.onmessage = ev => {
+          try {
+            const d = JSON.parse(ev.data);
+            if (d.type === 'update') syncNow();
+          } catch {}
+        };
+      }
+      setInterval(syncNow, 5000);
+    }
+
     async function initDataLayer() {
+      const badge = document.getElementById('sync-status');
       try {
         const res = await fetch('/api/health');
         if (res.ok) {
           USE_API = true;
           await refreshFromAPI();
+          startRealtimeSync();
+          if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Tempo real ativo (albasinoarlome@gmail.com)';
           return;
         }
       } catch {}
       USE_API = false;
+      if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Modo Local — Envio direto WhatsApp (835 802 495)';
       try { TICKETS_CACHE = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { TICKETS_CACHE = []; }
       try { ORDERS_CACHE = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { ORDERS_CACHE = []; }
     }
