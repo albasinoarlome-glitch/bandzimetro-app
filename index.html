@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BANDZIMETRO SERVIÇOS E VENDAS — Xai-Xai, Gaza</title>
-  <meta name="description" content="Soluções Elétricas Residenciais, Industriais, Automação, Grupos Geradores, Fotovoltaicos e Segurança Eletrónica em Xai-Xai, Gaza, Moçambique." />
+  <title>BDZ Serviços — Bandzimetro Serviços</title>
+  <meta name="description" content="Bandzimetro Serviços (BDZ Serviços) — Soluções Elétricas Residenciais, Industriais, Automação, Grupos Geradores, Fotovoltaicos e Segurança Eletrónica em Xai-Xai, Gaza, Moçambique." />
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="icon-192.png" />
@@ -13,8 +13,8 @@
   <style>
     :root {
       --background: #f8fafc;
-      --content: #f1f5f9;
-      --card: #ffffff;
+      --content: rgba(241, 245, 249, 0.92);
+      --card: rgba(255, 255, 255, 0.93);
       --border: #e2e8f0;
       --foreground: #0f172a;
       --muted-foreground: #475569;
@@ -25,9 +25,16 @@
       --error: #dc2626;
       --link: #0284c7;
     }
+    body.bdz-bg {
+      background-image: linear-gradient(rgba(248, 250, 252, 0.72), rgba(248, 250, 252, 0.80)), url('bg-bandzimetro.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+<body class="bdz-bg text-[var(--foreground)] antialiased m-0 p-0">
   <!-- Top Status Bar -->
   <div class="border-b border-[var(--border)] bg-slate-900 text-slate-200 text-xs">
     <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
@@ -53,16 +60,16 @@
   </div>
 
   <!-- Header & Navigation -->
-  <header class="border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-30 shadow-sm">
+  <header class="border-b border-[var(--border)] bg-[var(--card)] backdrop-blur-sm sticky top-0 z-30 shadow-sm">
     <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm border border-amber-500/30">
+        <div class="w-10 h-10 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm border border-amber-500/40 shadow-sm shrink-0">
           BDZ
         </div>
         <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">BANDZIMETRO SERVIÇOS E VENDAS</h1>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">Bandzimetro Serviços</h1>
           <p class="text-xs text-[var(--muted-foreground)]">
-            Instalações Residenciais e Industriais • Automação • Sistemas Elétricos • Geradores • Fotovoltaicos
+            BDZ Serviços • Instalações Residenciais e Industriais • Automação • Geradores • Fotovoltaicos
           </p>
         </div>
       </div>

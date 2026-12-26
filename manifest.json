@@ -1,8 +1,8 @@
 {
   "id": "/bandzimetro-app/",
-  "name": "Bandzimetro Serviços e Vendas",
-  "short_name": "Bandzimetro",
-  "description": "Soluções Elétricas Residenciais, Industriais, Automação, Geradores, Fotovoltaicos e Segurança Eletrónica — Xai-Xai, Gaza.",
+  "name": "BDZ Serviços",
+  "short_name": "BDZ Serviços",
+  "description": "Bandzimetro Serviços — Soluções Elétricas Residenciais, Industriais, Automação, Geradores, Fotovoltaicos e Segurança Eletrónica — Xai-Xai, Gaza.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
