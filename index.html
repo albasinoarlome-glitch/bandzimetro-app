@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BANDZIMETRO SERVIÇOS E VENDAS — Xai-Xai, Gaza</title>
+  <meta name="description" content="Soluções Elétricas Residenciais, Industriais, Automação, Grupos Geradores, Fotovoltaicos e Segurança Eletrónica em Xai-Xai, Gaza, Moçambique." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --content: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #d97706;
+      --primary-foreground: #ffffff;
+      --success: #059669;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #0284c7;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <!-- Top Status Bar -->
+  <div class="border-b border-[var(--border)] bg-slate-900 text-slate-200 text-xs">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-3">
+        <span class="inline-flex items-center gap-1.5 font-medium text-white">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          24/7 Ativo
+        </span>
+        <span>Xai-Xai, Gaza</span>
+        <span class="hidden sm:inline text-slate-500">•</span>
+        <a href="mailto:albasinoarlome@gmail.com" class="hover:underline text-amber-400">albasinoarlome@gmail.com</a>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <a href="https://wa.me/258835802495" target="_blank" rel="noopener" class="font-medium text-emerald-400 hover:underline">
+          WhatsApp: 835 802 495
+        </a>
+        <span class="text-slate-600">|</span>
+        <a href="tel:+258872669869" class="font-medium text-white hover:underline">
+          Chamada: 872 669 869
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header & Navigation -->
+  <header class="border-b border-[var(--border)] bg-[var(--card)] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm border border-amber-500/30">
+          BDZ
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight">BANDZIMETRO SERVIÇOS E VENDAS</h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Instalações Residenciais e Industriais • Automação • Sistemas Elétricos • Geradores • Fotovoltaicos
+          </p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 md:pb-0" aria-label="Navegação Principal">
+        <button data-tab="cliente" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]">
+          Portal do Cliente
+        </button>
+        <button data-tab="loja" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]">
+          Loja &amp; Materiais <span id="cart-badge" class="ml-1 px-1.5 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] hidden">0</span>
+        </button>
+        <button data-tab="equipa" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]">
+          Equipa Técnica (1–5)
+        </button>
+        <button data-tab="admin" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]">
+          Proprietário (Admin)
+        </button>
+      </nav>
+    </div>
+
+    <div class="border-t border-[var(--border)] bg-[var(--content)]">
+      <div class="max-w-6xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-medium text-[var(--foreground)]">Acesso Rápido:</span>
+          <span>Maputo</span><span>•</span><span>Gaza</span><span>•</span><span>Inhambane</span><span>•</span>
+          <span class="text-[var(--foreground)] font-medium">Xai-Xai • Chongoene • Mandlakazi • Chibuto</span>
+        </div>
+        <span id="sync-status" class="inline-flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+          Nuvem sincronizada: albasinoarlome@gmail.com
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+    <!-- TAB 1: PORTAL DO CLIENTE -->
+    <section id="tab-cliente" class="tab-panel space-y-6">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+          <div class="space-y-2 max-w-2xl">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight">
+              Soluções Elétricas Residenciais, Industriais &amp; Segurança Eletrónica
+            </h2>
+            <p class="text-sm text-[var(--muted-foreground)]">
+              Participe uma avaria elétrica ou solicite instalação de geradores, automação residencial, sistemas fotovoltaicos e equipamentos de segurança diretamente pelo seu telemóvel em qualquer bairro de Xai-Xai, Chibuto e Mandlakazi.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-2">
+              <a href="#form-participacao" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                Participar Avaria / Pedir Serviço
+              </a>
+              <a href="https://wa.me/258835802495?text=Ol%C3%A1%20Bandzimetro%2C%20preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20em%20Xai-Xai." target="_blank" rel="noopener" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--content)]">
+                WhatsApp: 835 802 495
+              </a>
+              <a href="tel:+258872669869" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--content)]">
+                Ligar: 872 669 869
+              </a>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2 shrink-0 text-xs">
+            <button type="button" onclick="quickSelectService('Participação de Avaria Residencial')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Avaria Residencial</div>
+              <div class="text-[var(--muted-foreground)]">Curto-circuito / disjuntor</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Participação de Avaria Industrial')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Avaria Industrial</div>
+              <div class="text-[var(--muted-foreground)]">Quadros &amp; motores</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Instalação de Grupo Gerador')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Grupos Geradores</div>
+              <div class="text-[var(--muted-foreground)]">ATS &amp; manutenção</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Instalação de Fotovoltaicos')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Fotovoltaicos</div>
+              <div class="text-[var(--muted-foreground)]">Painéis &amp; inversores</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Automação Residencial')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Automação</div>
+              <div class="text-[var(--muted-foreground)]">Portões &amp; casa smart</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Instalação de Sistemas Elétricos')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Sistemas Elétricos</div>
+              <div class="text-[var(--muted-foreground)]">Obra nova &amp; iluminação</div>
+            </button>
+            <button type="button" onclick="quickSelectService('Montagem de Lâmpadas')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Montagem Lâmpadas</div>
+              <div class="text-[var(--muted-foreground)]">LED &amp; projetores</div>
+            </button>
+            <button type="button" onclick="switchTab('loja')" class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-left hover:border-[var(--primary)]">
+              <div class="font-semibold">Material &amp; Segurança</div>
+              <div class="text-[var(--muted-foreground)]">Ver catálogo →</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div id="form-participacao" class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-sm">
+          <div class="border-b border-[var(--border)] pb-3">
+            <h3 class="text-base font-bold">Participar Avaria ou Solicitar Serviço</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Registo imediato na plataforma com alerta para albasinoarlome@gmail.com e WhatsApp 835 802 495
+            </p>
+          </div>
+
+          <form id="ticket-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-nome">Nome / Empresa *</label>
+                <input id="f-nome" type="text" required placeholder="Ex: João Mucavele / Empresa X" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-telefone">Telefone / WhatsApp *</label>
+                <input id="f-telefone" type="tel" required placeholder="Ex: 84 123 4567" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-bairro">Bairro (Cidade de Xai-Xai / Região) *</label>
+                <select id="f-bairro" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                  <option value="">Selecione o bairro...</option>
+                  <option>Cidade Baixa (Centro)</option>
+                  <option>Patrice Lumumba</option>
+                  <option>Marien Ngouabi</option>
+                  <option>Inhamissa</option>
+                  <option>Praia de Xai-Xai</option>
+                  <option>Chinunguine</option>
+                  <option>Tavene</option>
+                  <option>Fidélis</option>
+                  <option>Chicumbane</option>
+                  <option>Chongoene</option>
+                  <option>Chibuto</option>
+                  <option>Mandlakazi (Madjacaze)</option>
+                  <option>Outro Bairro / Arredores</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-servico">Tipo de Serviço *</label>
+                <select id="f-servico" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                  <option value="">Selecione o serviço...</option>
+                  <option>Participação de Avaria Residencial</option>
+                  <option>Participação de Avaria Industrial</option>
+                  <option>Automação Residencial</option>
+                  <option>Instalação de Grupo Gerador</option>
+                  <option>Instalação de Sistemas Elétricos</option>
+                  <option>Instalação de Fotovoltaicos</option>
+                  <option>Montagem de Lâmpadas</option>
+                  <option>Venda de Material Elétrico e Eletrónico</option>
+                  <option>Venda de Material e Equipamentos de Segurança</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-urgencia">Nível de Urgência *</label>
+                <select id="f-urgencia" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm">
+                  <option>Normal (Agendamento)</option>
+                  <option>Urgente (Mesmo dia)</option>
+                  <option>Emergência Elétrica (Curto-circuito / Falha total)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" for="f-referencia">Ponto de Referência / Rua</label>
+                <input id="f-referencia" type="text" placeholder="Ex: Perto do Mercado / Escola" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium mb-1" for="f-descricao">Descrição da Avaria ou Pedido *</label>
+              <textarea id="f-descricao" rows="3" required placeholder="Descreva o problema elétrico, potência do gerador, número de câmaras, ou material pretendido..." class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm"></textarea>
+            </div>
+
+            <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-lg text-sm font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Registar Participação Agora
+            </button>
+          </form>
+
+          <div id="ticket-success" class="hidden rounded-lg border border-[var(--success)] bg-[var(--content)] p-4 space-y-3">
+            <div>
+              <h4 class="text-sm font-bold text-[var(--success)]">Participação Registada com Sucesso!</h4>
+              <p class="text-xs text-[var(--muted-foreground)]">
+                O pedido foi registado na plataforma e está pronto para envio para albasinoarlome@gmail.com e WhatsApp.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2">
+              <span class="text-xs text-[var(--muted-foreground)]">Código de Acompanhamento:</span>
+              <strong id="success-code" class="font-mono text-sm">BDZ-2026-000</strong>
+              <button type="button" onclick="copySuccessCode()" class="ml-auto px-2.5 py-1 rounded text-xs border border-[var(--border)] hover:bg-[var(--content)]">
+                Copiar
+              </button>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a id="success-wa-link" href="#" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--success)] text-white hover:opacity-90">
+                Enviar Recibo / Alerta no WhatsApp (835 802 495)
+              </a>
+              <a id="success-mail-link" href="#" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--card)]">
+                Enviar E-mail (albasinoarlome@gmail.com)
+              </a>
+              <button type="button" onclick="resetTicketForm()" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--card)]">
+                Novo Pedido
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm">
+            <h3 class="text-base font-bold">Acompanhar Minha Avaria / Pedido</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Consulte o estado e a resposta da equipa técnica em tempo real.
+            </p>
+            <div class="flex gap-2">
+              <input id="track-query" type="text" placeholder="Telefone ou código (BDZ-2026-...)" class="flex-1 min-w-0 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+              <button type="button" onclick="searchTicket()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+                Consultar
+              </button>
+            </div>
+            <div id="track-result" class="text-xs space-y-2 pt-1"></div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2.5 text-xs shadow-sm">
+            <h3 class="text-sm font-bold">Bandzimetro Serviços e Vendas — Sede Xai-Xai</h3>
+            <p class="text-[var(--muted-foreground)]">
+              Atendimento especializado para residências, condomínios, indústrias, comércio e instituições públicas em toda a Província de Gaza.
+            </p>
+            <ul class="space-y-1.5 pt-1">
+              <li><strong>Linha de Clientes &amp; WhatsApp:</strong> +258 835 802 495</li>
+              <li><strong>Chamada Direta:</strong> 872 669 869</li>
+              <li><strong>E-mail Corporativo:</strong> albasinoarlome@gmail.com</li>
+              <li><strong>Cobertura:</strong> Cidade de Xai-Xai (Baixa, Praia, Patrice Lumumba, Inhamissa, Marien Ngouabi, Tavene, Chinunguine, Fidélis, Chicumbane), Chongoene, Chibuto e Mandlakazi.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LOJA & MATERIAIS -->
+    <section id="tab-loja" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">Catálogo de Material Elétrico, Eletrónico &amp; Segurança</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Selecione os equipamentos para encomenda direta ou pedido de cotação via WhatsApp (835 802 495).
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="catalog-filters">
+          <button data-cat="Todos" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]">Todos</button>
+          <button data-cat="Elétrico & Industrial" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Elétrico &amp; Industrial</button>
+          <button data-cat="Automação & Geradores" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Automação &amp; Geradores</button>
+          <button data-cat="Equipamentos de Segurança" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Equipamentos de Segurança</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div id="catalog-grid" class="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 h-fit sticky top-24 shadow-sm">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-3">
+            <h3 class="text-sm font-bold">Lista de Cotação / Encomenda</h3>
+            <button type="button" onclick="clearCart()" class="text-xs text-[var(--muted-foreground)] hover:underline">Limpar</button>
+          </div>
+          <div id="cart-items" class="space-y-2 text-xs">
+            <p class="text-[var(--muted-foreground)]">Nenhum material adicionado à lista.</p>
+          </div>
+          <div class="border-t border-[var(--border)] pt-3 space-y-3">
+            <div class="flex items-center justify-between text-sm font-bold">
+              <span>Estimativa Total:</span>
+              <span id="cart-total">0 MZN</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cart-cliente" type="text" placeholder="Seu Nome" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+              <input id="cart-telefone" type="tel" placeholder="Telefone" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" for="cart-delivery">Local de Entrega / Levantamento</label>
+              <select id="cart-delivery" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                <option>Entrega: Cidade Baixa (Centro)</option>
+                <option>Entrega: Patrice Lumumba</option>
+                <option>Entrega: Marien Ngouabi</option>
+                <option>Entrega: Inhamissa</option>
+                <option>Entrega: Praia de Xai-Xai</option>
+                <option>Entrega: Chinunguine</option>
+                <option>Entrega: Tavene</option>
+                <option>Levantar na Loja (Xai-Xai)</option>
+              </select>
+            </div>
+            <button type="button" onclick="sendCartWhatsApp()" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--success)] text-white hover:opacity-90">
+              Registar &amp; Pedir Cotação no WhatsApp (835 802 495)
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: EQUIPA TÉCNICA -->
+    <section id="tab-equipa" class="tab-panel hidden space-y-6">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold">Operações de Campo — Xai-Xai (Terminal da Equipa Técnica)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              Visualize as avarias alocadas ao seu bairro e envie o relatório técnico após a resolução.
+            </p>
+          </div>
+          <select id="team-filter" onchange="renderTeamBoard()" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+            <option value="Todas">Todas as Equipas Alocadas</option>
+            <option value="Equipa 1 (Alfa - Cidade Baixa & Praia)">Equipa 1 — Alfa (Cidade Baixa &amp; Praia)</option>
+            <option value="Equipa 2 (Beta - Patrice Lumumba & Marien Ngouabi)">Equipa 2 — Beta (Patrice Lumumba &amp; Marien Ngouabi)</option>
+            <option value="Equipa 3 (Gama - Inhamissa, Tavene & Chinunguine)">Equipa 3 — Gama (Inhamissa, Tavene &amp; Chinunguine)</option>
+            <option value="Equipa 4 (Delta - Industrial, Geradores & Automação)">Equipa 4 — Delta (Industrial, Geradores &amp; Automação)</option>
+            <option value="Equipa 5 (Fotovoltaicos & Segurança)">Equipa 5 — Fotovoltaicos &amp; Segurança</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="team-tickets" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- TAB 4: PROPRIETÁRIO (ADMIN) -->
+    <section id="tab-admin" class="tab-panel hidden space-y-6">
+      <div id="admin-login-card" class="max-w-md mx-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 space-y-4 shadow-sm">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold">Painel do Proprietário</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Acesso restrito à gestão operacional da Bandzimetro Serviços e Vendas.
+          </p>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Conta Autorizada: <strong class="text-[var(--foreground)]">albasinoarlome@gmail.com</strong>
+          </p>
+        </div>
+        <form id="admin-login-form" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium mb-1" for="admin-email">E-mail do Proprietário</label>
+            <input id="admin-email" type="email" value="albasinoarlome@gmail.com" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium mb-1" for="admin-pin">Código PIN de Acesso <span class="text-[var(--muted-foreground)]">(Padrão: 2026)</span></label>
+            <input id="admin-pin" type="password" placeholder="Introduza o PIN (ex: 2026)" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm" />
+          </div>
+          <p id="admin-login-err" class="text-xs text-[var(--error)] hidden"></p>
+          <button type="submit" class="w-full px-4 py-2.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Entrar no Painel de Controlo
+          </button>
+        </form>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm">AS</div>
+            <div>
+              <h2 class="text-base font-bold">Centro de Comando — Bandzimetro Serviços e Vendas</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Proprietário: albasinoarlome@gmail.com • Xai-Xai, Gaza</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="seedExamples()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)]">
+              Gerar Exemplos Xai-Xai
+            </button>
+            <button type="button" onclick="adminLogout()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)]">
+              Sair
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+            <div class="text-xs text-[var(--muted-foreground)]">Total de Participações</div>
+            <div id="kpi-total" class="text-2xl font-bold mt-1">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+            <div class="text-xs text-[var(--muted-foreground)]">Pendentes (Sem Equipa)</div>
+            <div id="kpi-pendentes" class="text-2xl font-bold mt-1 text-[var(--warning)]">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+            <div class="text-xs text-[var(--muted-foreground)]">Alocadas / Em Execução</div>
+            <div id="kpi-execucao" class="text-2xl font-bold mt-1 text-[var(--link)]">0</div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+            <div class="text-xs text-[var(--muted-foreground)]">Resolvidas pela Equipa</div>
+            <div id="kpi-resolvidas" class="text-2xl font-bold mt-1 text-[var(--success)]">0</div>
+          </div>
+        </div>
+
+        <!-- Admin Sub-tabs: Avarias / Materiais -->
+        <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+          <button type="button" id="subtab-avarias" onclick="setAdminSubtab('avarias')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            Avarias &amp; Serviços
+          </button>
+          <button type="button" id="subtab-materiais" onclick="setAdminSubtab('materiais')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">
+            Materiais &amp; Encomendas (<span id="orders-count">0</span>)
+          </button>
+        </div>
+
+        <div id="admin-avarias-view" class="space-y-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-wrap items-center gap-3 shadow-sm">
+            <span class="text-xs font-semibold">Filtrar Ocorrências:</span>
+            <select id="admin-filter-bairro" onchange="renderAdminTickets()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+              <option value="Todos">Todos os Bairros de Xai-Xai</option>
+              <option>Cidade Baixa (Centro)</option>
+              <option>Patrice Lumumba</option>
+              <option>Marien Ngouabi</option>
+              <option>Inhamissa</option>
+              <option>Praia de Xai-Xai</option>
+              <option>Chinunguine</option>
+              <option>Tavene</option>
+              <option>Fidélis</option>
+              <option>Chicumbane</option>
+              <option>Chongoene</option>
+              <option>Chibuto</option>
+              <option>Mandlakazi (Madjacaze)</option>
+              <option>Outro Bairro / Arredores</option>
+            </select>
+            <select id="admin-filter-estado" onchange="renderAdminTickets()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+              <option value="Todos">Todos os Estados</option>
+              <option>Pendente</option>
+              <option>Equipa Alocada</option>
+              <option>Em Execução</option>
+              <option>Resolvido</option>
+            </select>
+          </div>
+          <div id="admin-tickets-list" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-materiais-view" class="hidden space-y-3">
+          <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Resposta Técnica -->
+  <div id="tech-modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center p-4 z-50">
+    <div class="w-full max-w-lg rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+        <h3 class="text-sm font-bold">Resposta Técnica &amp; Fecho de Ocorrência</h3>
+        <button type="button" onclick="closeTechModal()" class="text-xs text-[var(--muted-foreground)] hover:underline">Fechar</button>
+      </div>
+      <div class="text-xs space-y-1 bg-[var(--content)] p-3 rounded-lg">
+        <div><strong>Protocolo:</strong> <span id="m-code"></span></div>
+        <div><strong>Cliente / Bairro:</strong> <span id="m-client"></span></div>
+        <div><strong>Problema:</strong> <span id="m-desc"></span></div>
+      </div>
+      <form id="tech-form" class="space-y-3">
+        <input type="hidden" id="m-id" />
+        <div>
+          <label class="block text-xs font-medium mb-1" for="m-estado">Atualizar Estado da Intervenção *</label>
+          <select id="m-estado" required class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+            <option value="Em Execução">Em Execução (Equipa no local)</option>
+            <option value="Resolvido">Resolvido (Serviço Concluído)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="m-diagnostico">Diagnóstico &amp; Trabalho Realizado *</label>
+          <textarea id="m-diagnostico" rows="3" required placeholder="Descreva a causa da avaria e o trabalho efetuado..." class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-medium mb-1" for="m-material">Material Elétrico / Segurança Aplicado</label>
+          <input id="m-material" type="text" placeholder="Ex: Disjuntor 32A, 15m Cabo 4mm..." class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeTechModal()" class="px-3.5 py-2 rounded-lg text-xs border border-[var(--border)]">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Guardar Resposta Técnica</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="border-t border-[var(--border)] bg-[var(--card)] mt-10">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[var(--muted-foreground)]">
+      <div>
+        <strong class="text-[var(--foreground)]">BANDZIMETRO SERVIÇOS E VENDAS</strong> — Xai-Xai, Gaza, Moçambique<br />
+        Instalações Elétricas Residenciais e Industriais • Automação • Grupos Geradores • Fotovoltaicos • Segurança Eletrónica
+      </div>
+      <div class="space-y-0.5 sm:text-right">
+        <div>Linha de Chamada: <strong class="text-[var(--foreground)]">872 669 869</strong></div>
+        <div>WhatsApp: <strong class="text-[var(--foreground)]">+258 835 802 495</strong></div>
+        <div>Gestão: <strong class="text-[var(--foreground)]">albasinoarlome@gmail.com</strong></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'bdz_tickets_v1';
+    const ORDERS_KEY = 'bdz_orders_v1';
+    const CART_KEY = 'bdz_cart_v1';
+    const ADMIN_PIN = '2026';
+    let USE_API = false;
+
+    const CATALOG = [
+      { id: 'm1', name: 'Disjuntor Diferencial Trifásico 63A', cat: 'Elétrico & Industrial', price: 2850, unit: 'unid' },
+      { id: 'm2', name: 'Cabo Elétrico NYY 4x10mm (Rolo 50m)', cat: 'Elétrico & Industrial', price: 14500, unit: 'rolo' },
+      { id: 'm3', name: 'Projetor LED Industrial 100W IP66', cat: 'Elétrico & Industrial', price: 1950, unit: 'unid' },
+      { id: 'm4', name: 'Kit Solar Fotovoltaico 3kW (Painéis + Inversor)', cat: 'Automação & Geradores', price: 78000, unit: 'kit' },
+      { id: 'm5', name: 'Quadro Automático ATS para Gerador 30kVA', cat: 'Automação & Geradores', price: 22500, unit: 'unid' },
+      { id: 'm6', name: 'Motor Automatismo Portão Deslizante 600kg', cat: 'Automação & Geradores', price: 16800, unit: 'kit' },
+      { id: 'm7', name: 'Kit 4 Câmaras CCTV Full HD + DVR 1TB', cat: 'Equipamentos de Segurança', price: 18500, unit: 'kit' },
+      { id: 'm8', name: 'Cerca Elétrica Residencial (Central + 100m)', cat: 'Equipamentos de Segurança', price: 14200, unit: 'kit' }
+    ];
+
+    const TEAMS = [
+      'Equipa 1 (Alfa - Cidade Baixa & Praia)',
+      'Equipa 2 (Beta - Patrice Lumumba & Marien Ngouabi)',
+      'Equipa 3 (Gama - Inhamissa, Tavene & Chinunguine)',
+      'Equipa 4 (Delta - Industrial, Geradores & Automação)',
+      'Equipa 5 (Fotovoltaicos & Segurança)'
+    ];
+
+    let TICKETS_CACHE = [];
+    let ORDERS_CACHE = [];
+
+    async function initDataLayer() {
+      try {
+        const res = await fetch('/api/health');
+        if (res.ok) {
+          USE_API = true;
+          await refreshFromAPI();
+          return;
+        }
+      } catch {}
+      USE_API = false;
+      try { TICKETS_CACHE = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { TICKETS_CACHE = []; }
+      try { ORDERS_CACHE = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { ORDERS_CACHE = []; }
+    }
+
+    async function refreshFromAPI() {
+      if (!USE_API) return;
+      const [tRes, oRes] = await Promise.all([fetch('/api/tickets'), fetch('/api/orders')]);
+      if (tRes.ok) TICKETS_CACHE = await tRes.json();
+      if (oRes.ok) ORDERS_CACHE = await oRes.json();
+    }
+
+    function getTickets() { return TICKETS_CACHE; }
+    function getOrders() { return ORDERS_CACHE; }
+    function getCart() { try { return JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch { return []; } }
+    function saveCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); renderCart(); }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.className = active
+          ? 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors bg-[var(--primary)] text-[var(--primary-foreground)]'
+          : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]';
+      });
+      if (tabId === 'equipa') refreshFromAPI().then(renderTeamBoard);
+      if (tabId === 'admin') refreshFromAPI().then(() => { renderAdminTickets(); renderAdminOrders(); });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function quickSelectService(serviceName) {
+      document.getElementById('f-servico').value = serviceName;
+      document.getElementById('form-participacao').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    let lastCode = '';
+    document.getElementById('ticket-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const payload = {
+        nome: document.getElementById('f-nome').value.trim(),
+        telefone: document.getElementById('f-telefone').value.trim(),
+        bairro: document.getElementById('f-bairro').value,
+        servico: document.getElementById('f-servico').value,
+        urgencia: document.getElementById('f-urgencia').value,
+        referencia: document.getElementById('f-referencia').value.trim(),
+        descricao: document.getElementById('f-descricao').value.trim()
+      };
+
+      let ticket;
+      if (USE_API) {
+        const res = await fetch('/api/tickets', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        ticket = await res.json();
+        await refreshFromAPI();
+      } else {
+        const code = 'BDZ-2026-' + String(TICKETS_CACHE.length + 1).padStart(3, '0');
+        ticket = { id: Date.now().toString(36), code, ...payload, estado: 'Pendente', equipa: '', diagnostico: '', material: '', createdAt: new Date().toLocaleString('pt-PT') };
+        TICKETS_CACHE.unshift(ticket);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
+      }
+
+      lastCode = ticket.code;
+      document.getElementById('ticket-form').classList.add('hidden');
+      document.getElementById('ticket-success').classList.remove('hidden');
+      document.getElementById('success-code').textContent = ticket.code;
+
+      const msg = `*BANDZIMETRO - NOVA PARTICIPAÇÃO (${ticket.code})*%0ACliente: ${encodeURIComponent(ticket.nome)}%0ATelefone: ${encodeURIComponent(ticket.telefone)}%0ABairro: ${encodeURIComponent(ticket.bairro)}%0AServiço: ${encodeURIComponent(ticket.servico)}%0AUrgência: ${encodeURIComponent(ticket.urgencia)}%0AReferência: ${encodeURIComponent(ticket.referencia || '-')}%0ADescrição: ${encodeURIComponent(ticket.descricao)}`;
+      document.getElementById('success-wa-link').href = `https://wa.me/258835802495?text=${msg}`;
+      document.getElementById('success-mail-link').href = `mailto:albasinoarlome@gmail.com?subject=${encodeURIComponent('Participação ' + ticket.code + ' - ' + ticket.bairro)}&body=${msg.replace(/%0A/g, '%0D%0A')}`;
+    });
+
+    function copySuccessCode() { navigator.clipboard?.writeText(lastCode); }
+    function resetTicketForm() {
+      document.getElementById('ticket-form').reset();
+      document.getElementById('ticket-form').classList.remove('hidden');
+      document.getElementById('ticket-success').classList.add('hidden');
+    }
+
+    async function searchTicket() {
+      await refreshFromAPI();
+      const q = document.getElementById('track-query').value.trim().toLowerCase();
+      const box = document.getElementById('track-result');
+      if (!q) { box.innerHTML = '<p class="text-[var(--muted-foreground)]">Introduza o telefone ou código BDZ-2026-...</p>'; return; }
+      const found = getTickets().filter(t => t.code.toLowerCase().includes(q) || t.telefone.toLowerCase().includes(q));
+      if (!found.length) { box.innerHTML = '<p class="text-[var(--warning)]">Nenhuma participação encontrada para esta pesquisa.</p>'; return; }
+      box.innerHTML = found.map(t => `
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--content)] space-y-1">
+          <div class="flex items-center justify-between">
+            <strong class="font-mono">${t.code}</strong>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[var(--card)] border border-[var(--border)]">${t.estado}</span>
+          </div>
+          <div>${t.servico} — ${t.bairro}</div>
+          ${t.equipa ? `<div class="text-[var(--muted-foreground)]">Equipa: ${t.equipa}</div>` : ''}
+          ${t.diagnostico ? `<div class="pt-1 border-t border-[var(--border)]"><strong>Resposta Técnica:</strong> ${t.diagnostico}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    let activeCat = 'Todos';
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.cat-btn').forEach(b => {
+          b.className = b.dataset.cat === activeCat
+            ? 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)]'
+            : 'cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]';
+        });
+        renderCatalog();
+      });
+    });
+
+    function renderCatalog() {
+      const items = activeCat === 'Todos' ? CATALOG : CATALOG.filter(i => i.cat === activeCat);
+      document.getElementById('catalog-grid').innerHTML = items.map(item => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3 shadow-sm">
+          <div>
+            <span class="text-[11px] text-[var(--muted-foreground)]">${item.cat}</span>
+            <h3 class="text-sm font-bold mt-0.5">${item.name}</h3>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--border)]">
+            <span class="text-sm font-bold">${item.price.toLocaleString('pt-PT')} MZN <span class="text-xs font-normal text-[var(--muted-foreground)]">/ ${item.unit}</span></span>
+            <button type="button" onclick="addToCart('${item.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              + Adicionar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(id) {
+      const cart = getCart();
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else { const item = CATALOG.find(i => i.id === id); cart.push({ ...item, qty: 1 }); }
+      saveCart(cart);
+    }
+    function removeFromCart(id) { saveCart(getCart().filter(c => c.id !== id)); }
+    function clearCart() { saveCart([]); }
+
+    function renderCart() {
+      const cart = getCart();
+      const badge = document.getElementById('cart-badge');
+      const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+      badge.textContent = totalQty;
+      badge.classList.toggle('hidden', totalQty === 0);
+
+      const el = document.getElementById('cart-items');
+      if (!cart.length) {
+        el.innerHTML = '<p class="text-[var(--muted-foreground)]">Nenhum material adicionado à lista.</p>';
+        document.getElementById('cart-total').textContent = '0 MZN';
+        return;
+      }
+      let total = 0;
+      el.innerHTML = cart.map(i => {
+        total += i.price * i.qty;
+        return `
+          <div class="flex items-center justify-between gap-2 py-1.5 border-b border-[var(--border)]">
+            <div class="min-w-0">
+              <div class="font-medium truncate">${i.name}</div>
+              <div class="text-[var(--muted-foreground)]">${i.qty}x ${i.price.toLocaleString('pt-PT')} MZN</div>
+            </div>
+            <button type="button" onclick="removeFromCart('${i.id}')" class="text-[var(--error)] hover:underline shrink-0">Remover</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('cart-total').textContent = total.toLocaleString('pt-PT') + ' MZN';
+    }
+
+    async function sendCartWhatsApp() {
+      const cart = getCart();
+      if (!cart.length) return;
+      const delivery = document.getElementById('cart-delivery').value;
+      const cliente = document.getElementById('cart-cliente').value.trim() || 'Cliente Loja';
+      const telefone = document.getElementById('cart-telefone').value.trim();
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+
+      if (USE_API) {
+        await fetch('/api/orders', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: cart, total, delivery, cliente, telefone })
+        });
+        await refreshFromAPI();
+      } else {
+        ORDERS_CACHE.unshift({
+          id: Date.now().toString(36),
+          code: 'ENC-2026-' + String(ORDERS_CACHE.length + 1).padStart(3, '0'),
+          items: cart, total, delivery, cliente, telefone,
+          estado: 'Novo Pedido', createdAt: new Date().toLocaleString('pt-PT')
+        });
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE));
+      }
+
+      const lines = cart.map(i => `- ${i.qty}x ${i.name} (${(i.price * i.qty).toLocaleString('pt-PT')} MZN)`).join('%0A');
+      const text = `*BANDZIMETRO - PEDIDO DE COTAÇÃO / ENCOMENDA*%0ACliente: ${encodeURIComponent(cliente)} ${telefone ? '(' + encodeURIComponent(telefone) + ')' : ''}%0A${lines}%0A*Total Estimado:* ${total.toLocaleString('pt-PT')} MZN%0A*${encodeURIComponent(delivery)}*`;
+      window.open(`https://wa.me/258835802495?text=${text}`, '_blank');
+    }
+
+    function renderTeamBoard() {
+      const filter = document.getElementById('team-filter').value;
+      const tickets = getTickets().filter(t => t.equipa && (filter === 'Todas' || t.equipa === filter));
+      const box = document.getElementById('team-tickets');
+      if (!tickets.length) {
+        box.innerHTML = '<div class="md:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-xs text-[var(--muted-foreground)] text-center">Nenhuma ocorrência alocada para esta equipa no momento.</div>';
+        return;
+      }
+      box.innerHTML = tickets.map(t => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2.5 text-xs shadow-sm">
+          <div class="flex items-center justify-between">
+            <strong class="font-mono text-sm">${t.code}</strong>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${t.estado}</span>
+          </div>
+          <div><strong>Cliente:</strong> ${t.nome} (${t.telefone})</div>
+          <div><strong>Bairro:</strong> ${t.bairro} ${t.referencia ? '— ' + t.referencia : ''}</div>
+          <div><strong>Serviço:</strong> ${t.servico} (${t.urgencia})</div>
+          <div class="text-[var(--muted-foreground)]">${t.descricao}</div>
+          <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <span class="font-medium">${t.equipa}</span>
+            <button type="button" onclick="openTechModal('${t.id}')" class="px-3 py-1.5 rounded-lg font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+              Responder / Fechar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTechModal(id) {
+      const t = getTickets().find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('m-id').value = t.id;
+      document.getElementById('m-code').textContent = t.code;
+      document.getElementById('m-client').textContent = `${t.nome} (${t.bairro})`;
+      document.getElementById('m-desc').textContent = t.descricao;
+      document.getElementById('m-estado').value = t.estado === 'Resolvido' ? 'Resolvido' : 'Em Execução';
+      document.getElementById('m-diagnostico').value = t.diagnostico || '';
+      document.getElementById('m-material').value = t.material || '';
+      document.getElementById('tech-modal').classList.remove('hidden');
+      document.getElementById('tech-modal').classList.add('flex');
+    }
+    function closeTechModal() {
+      document.getElementById('tech-modal').classList.add('hidden');
+      document.getElementById('tech-modal').classList.remove('flex');
+    }
+    document.getElementById('tech-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const id = document.getElementById('m-id').value;
+      const patch = {
+        estado: document.getElementById('m-estado').value,
+        diagnostico: document.getElementById('m-diagnostico').value.trim(),
+        material: document.getElementById('m-material').value.trim()
+      };
+      if (USE_API) {
+        await fetch('/api/tickets/' + id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch)
+        });
+        await refreshFromAPI();
+      } else {
+        const idx = TICKETS_CACHE.findIndex(x => x.id === id);
+        if (idx !== -1) Object.assign(TICKETS_CACHE[idx], patch);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
+      }
+      closeTechModal();
+      renderTeamBoard();
+      renderAdminTickets();
+    });
+
+    document.getElementById('admin-login-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const pin = document.getElementById('admin-pin').value.trim();
+      const err = document.getElementById('admin-login-err');
+      let ok = false;
+      if (USE_API) {
+        const res = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, pin })
+        });
+        ok = res.ok;
+      } else {
+        ok = (email === 'albasinoarlome@gmail.com' && pin === ADMIN_PIN);
+      }
+      if (ok) {
+        err.classList.add('hidden');
+        document.getElementById('admin-login-card').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        await refreshFromAPI();
+        renderAdminTickets();
+        renderAdminOrders();
+      } else {
+        err.textContent = 'E-mail ou PIN incorreto. Use albasinoarlome@gmail.com e PIN 2026.';
+        err.classList.remove('hidden');
+      }
+    });
+    function adminLogout() {
+      document.getElementById('admin-login-card').classList.remove('hidden');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+    }
+
+    function setAdminSubtab(tab) {
+      document.getElementById('admin-avarias-view').classList.toggle('hidden', tab !== 'avarias');
+      document.getElementById('admin-materiais-view').classList.toggle('hidden', tab !== 'materiais');
+      document.getElementById('subtab-avarias').className = tab === 'avarias'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
+      document.getElementById('subtab-materiais').className = tab === 'materiais'
+        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
+        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
+    }
+
+    async function assignTeam(id, team) {
+      const current = TICKETS_CACHE.find(x => x.id === id);
+      const patch = { equipa: team };
+      if (team && current && current.estado === 'Pendente') patch.estado = 'Equipa Alocada';
+      if (USE_API) {
+        await fetch('/api/tickets/' + id, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(patch)
+        });
+        await refreshFromAPI();
+      } else if (current) {
+        Object.assign(current, patch);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
+      }
+      renderAdminTickets();
+    }
+
+    function renderAdminTickets() {
+      const tickets = getTickets();
+      document.getElementById('kpi-total').textContent = tickets.length;
+      document.getElementById('kpi-pendentes').textContent = tickets.filter(t => t.estado === 'Pendente').length;
+      document.getElementById('kpi-execucao').textContent = tickets.filter(t => t.estado === 'Equipa Alocada' || t.estado === 'Em Execução').length;
+      document.getElementById('kpi-resolvidas').textContent = tickets.filter(t => t.estado === 'Resolvido').length;
+      document.getElementById('orders-count').textContent = getOrders().length;
+
+      const fb = document.getElementById('admin-filter-bairro').value;
+      const fe = document.getElementById('admin-filter-estado').value;
+      const filtered = tickets.filter(t => (fb === 'Todos' || t.bairro === fb) && (fe === 'Todos' || t.estado === fe));
+
+      const box = document.getElementById('admin-tickets-list');
+      if (!filtered.length) {
+        box.innerHTML = '<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-xs text-[var(--muted-foreground)] text-center">Sem ocorrências para os filtros selecionados.</div>';
+        return;
+      }
+      box.innerHTML = filtered.map(t => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <strong class="font-mono text-sm">${t.code}</strong>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${t.estado}</span>
+              <span class="text-[var(--muted-foreground)]">${t.createdAt}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="tel:${t.telefone}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">Ligar</a>
+              <a href="https://wa.me/258${t.telefone.replace(/\D/g, '')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">WhatsApp</a>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div><strong>Cliente:</strong> ${t.nome} (${t.telefone})</div>
+            <div><strong>Bairro:</strong> ${t.bairro}</div>
+            <div><strong>Serviço:</strong> ${t.servico}</div>
+          </div>
+          <div class="text-[var(--muted-foreground)]">${t.descricao}</div>
+          <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-medium">Alocar Equipa:</span>
+              <select onchange="assignTeam('${t.id}', this.value)" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs">
+                <option value="">-- Sem Equipa --</option>
+                ${TEAMS.map(tm => `<option value="${tm}" ${t.equipa === tm ? 'selected' : ''}>${tm}</option>`).join('')}
+              </select>
+            </div>
+            ${t.diagnostico ? `<span><strong>Técnico:</strong> ${t.diagnostico}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderAdminOrders() {
+      const orders = getOrders();
+      document.getElementById('orders-count').textContent = orders.length;
+      const box = document.getElementById('admin-orders-list');
+      if (!orders.length) {
+        box.innerHTML = '<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-xs text-[var(--muted-foreground)] text-center">Ainda não existem encomendas de materiais registadas.</div>';
+        return;
+      }
+      box.innerHTML = orders.map(o => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs shadow-sm">
+          <div class="flex items-center justify-between">
+            <strong class="font-mono text-sm">${o.code}</strong>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${o.estado}</span>
+          </div>
+          <div><strong>Cliente:</strong> ${o.cliente} ${o.telefone ? '(' + o.telefone + ')' : ''} — <strong>${o.delivery}</strong></div>
+          <div class="text-[var(--muted-foreground)]">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+          <div class="font-bold">Total Estimado: ${Number(o.total).toLocaleString('pt-PT')} MZN</div>
+        </div>
+      `).join('');
+    }
+
+    async function seedExamples() {
+      if (USE_API) {
+        await fetch('/api/seed', { method: 'POST' });
+        await refreshFromAPI();
+      } else {
+        const samples = [
+          { id: 's1', code: 'BDZ-2026-001', nome: 'Restaurante Marés', telefone: '842211334', bairro: 'Praia de Xai-Xai', servico: 'Instalação de Grupo Gerador', urgencia: 'Urgente (Mesmo dia)', referencia: 'Av. Marginal', descricao: 'Manutenção e calibração de quadro ATS do gerador de 45kVA.', estado: 'Equipa Alocada', equipa: TEAMS[3], diagnostico: '', material: '', createdAt: '26/12/2026 09:15' },
+          { id: 's2', code: 'BDZ-2026-002', nome: 'Maria Sitoe', telefone: '825544778', bairro: 'Patrice Lumumba', servico: 'Participação de Avaria Residencial', urgencia: 'Emergência Elétrica (Curto-circuito / Falha total)', referencia: 'Perto da Escola Secundária', descricao: 'Disjuntor geral a disparar sempre que se liga o termoacumulador.', estado: 'Pendente', equipa: '', diagnostico: '', material: '', createdAt: '26/12/2026 10:40' },
+          { id: 's3', code: 'BDZ-2026-003', nome: 'Armazéns Gaza Lda', telefone: '879900112', bairro: 'Cidade Baixa (Centro)', servico: 'Instalação de Fotovoltaicos', urgencia: 'Normal (Agendamento)', referencia: 'Rua do Comércio', descricao: 'Orçamento para sistema solar híbrido 5kW + 4 câmaras CCTV.', estado: 'Resolvido', equipa: TEAMS[4], diagnostico: 'Levantamento técnico concluído e orçamento enviado ao cliente.', material: 'Kit Solar 5kW + CCTV 4CH', createdAt: '25/12/2026 15:20' }
+        ];
+        TICKETS_CACHE = samples;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(samples));
+      }
+      renderAdminTickets();
+    }
+
+    initDataLayer().then(() => {
+      renderCatalog();
+      renderCart();
+    });
+  </script>
+</body>
+</html>

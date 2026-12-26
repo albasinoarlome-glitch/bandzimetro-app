@@ -1,0 +1,12 @@
+{
+  "name": "bandzimetro-plataforma",
+  "version": "1.0.0",
+  "description": "Plataforma de Gestão de Avarias, Serviços Elétricos, Loja de Materiais e Operações de Campo — Bandzimetro Serviços e Vendas (Xai-Xai, Gaza)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
