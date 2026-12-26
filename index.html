@@ -1036,6 +1036,48 @@
       renderAdminTickets();
     }
 
+    function getFilteredAdminTickets() {
+      const fb = document.getElementById('admin-filter-bairro')?.value || 'Todos';
+      const fe = document.getElementById('admin-filter-estado')?.value || 'Todos';
+      return getTickets().filter(t => (fb === 'Todos' || t.bairro === fb) && (fe === 'Todos' || t.estado === fe));
+    }
+
+    function exportExcelCSV() {
+      const list = getFilteredAdminTickets();
+      if (!list.length) return;
+      const headers = ['Protocolo', 'Data/Hora', 'Cliente/Empresa', 'Telefone', 'Bairro', 'Referencia', 'Servico', 'Urgencia', 'Estado', 'Equipa Alocada', 'Diagnostico', 'Material Aplicado'];
+      const esc = v => '"' + String(v || '').replace(/"/g, '""').replace(/\r?\n/g, ' ') + '"';
+      const rows = list.map(t => [
+        t.code, t.createdAt, t.nome, t.telefone, t.bairro, t.referencia,
+        t.servico, t.urgencia, t.estado, t.equipa || 'Sem Equipa', t.diagnostico, t.material
+      ].map(esc).join(';'));
+      const csv = '\uFEFF' + [headers.join(';'), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `despacho-bandzimetro-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function sendDispatchWhatsApp() {
+      const list = getFilteredAdminTickets();
+      if (!list.length) return;
+      const header = `*DESPACHO DE AVARIAS — BANDZIMETRO SERVIÇOS (${new Date().toLocaleDateString('pt-PT')})*%0A` +
+        `Total: ${list.length} ocorrência(s)%0A` +
+        `━━━━━━━━━━━━━━━━━━━━%0A`;
+      const lines = list.map((t, i) =>
+        `*${i + 1}. ${t.code}* | ${t.estado}%0A` +
+        `• Cliente: ${encodeURIComponent(t.nome)} (${encodeURIComponent(t.telefone)})%0A` +
+        `• Bairro: ${encodeURIComponent(t.bairro)}${t.referencia ? ' — ' + encodeURIComponent(t.referencia) : ''}%0A` +
+        `• Serviço: ${encodeURIComponent(t.servico)} [${encodeURIComponent(t.urgencia)}]%0A` +
+        `• Equipa: ${encodeURIComponent(t.equipa || 'Por Alocar')}%0A` +
+        `• Problema: ${encodeURIComponent(t.descricao)}`
+      ).join('%0A────────────────────%0A');
+      window.open(`https://wa.me/258835802495?text=${header}${lines}`, '_blank');
+    }
+
     initDataLayer().then(() => {
       renderCatalog();
       renderCart();
