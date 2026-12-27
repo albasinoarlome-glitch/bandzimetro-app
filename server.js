@@ -62,7 +62,22 @@ const INITIAL_DB = {
       createdAt: '25/12/2026 15:20'
     }
   ],
-  orders: []
+  orders: [],
+  catalog: [
+    { id: 'm1', name: 'Disjuntor Diferencial Trifásico 63A', cat: 'Elétrico & Industrial', price: 2850, unit: 'unid' },
+    { id: 'm2', name: 'Cabo Elétrico NYY 4x10mm (Rolo 50m)', cat: 'Elétrico & Industrial', price: 14500, unit: 'rolo' },
+    { id: 'm3', name: 'Projetor LED Industrial 100W IP66', cat: 'Elétrico & Industrial', price: 1950, unit: 'unid' },
+    { id: 'm4', name: 'Kit Solar Fotovoltaico 3kW (Painéis + Inversor)', cat: 'Automação & Geradores', price: 78000, unit: 'kit' },
+    { id: 'm5', name: 'Quadro Automático ATS para Gerador 30kVA', cat: 'Automação & Geradores', price: 22500, unit: 'unid' },
+    { id: 'm6', name: 'Motor Automatismo Portão Deslizante 600kg', cat: 'Automação & Geradores', price: 16800, unit: 'kit' },
+    { id: 'm7', name: 'Kit 4 Câmaras CCTV Full HD + DVR 1TB', cat: 'Equipamentos de Segurança', price: 18500, unit: 'kit' },
+    { id: 'm8', name: 'Cerca Elétrica Residencial (Central + 100m)', cat: 'Equipamentos de Segurança', price: 14200, unit: 'kit' },
+    { id: 'e1', name: 'Capacete de Segurança Elétrica (Classe E - 20kV)', cat: 'Segurança Individual (EPI)', price: 950, unit: 'unid' },
+    { id: 'e2', name: 'Botas de Segurança Isolantes Dielétricas', cat: 'Segurança Individual (EPI)', price: 3200, unit: 'par' },
+    { id: 'e3', name: 'Luvas Isolantes de Alta Tensão (1000V / 5000V)', cat: 'Segurança Individual (EPI)', price: 2450, unit: 'par' },
+    { id: 'e4', name: 'Arnês de Segurança Anti-Queda (Trabalho em Altura)', cat: 'Segurança Individual (EPI)', price: 4800, unit: 'unid' },
+    { id: 'e5', name: 'Colete Refletor + Óculos de Proteção', cat: 'Segurança Individual (EPI)', price: 750, unit: 'kit' }
+  ]
 };
 
 function readDB() {
@@ -71,7 +86,9 @@ function readDB() {
     return JSON.parse(JSON.stringify(INITIAL_DB));
   }
   try {
-    return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    const d = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    if (!Array.isArray(d.catalog)) d.catalog = JSON.parse(JSON.stringify(INITIAL_DB.catalog));
+    return d;
   } catch {
     return JSON.parse(JSON.stringify(INITIAL_DB));
   }
@@ -132,7 +149,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method === 'OPTIONS') {
     res.writeHead(204, {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type'
     });
     return res.end();
@@ -259,6 +276,56 @@ const server = http.createServer(async (req, res) => {
     }
     writeDB(db);
     return sendJSON(res, 200, db.tickets);
+  }
+
+  if (pathname === '/api/catalog' && req.method === 'GET') {
+    const db = readDB();
+    return sendJSON(res, 200, db.catalog);
+  }
+
+  if (pathname === '/api/catalog' && req.method === 'POST') {
+    try {
+      const body = await parseBody(req);
+      const db = readDB();
+      const item = {
+        id: 'p' + Date.now().toString(36),
+        name: String(body.name || '').trim(),
+        cat: String(body.cat || 'Elétrico & Industrial'),
+        price: Number(body.price || 0),
+        unit: String(body.unit || 'unid').trim()
+      };
+      db.catalog.unshift(item);
+      writeDB(db);
+      return sendJSON(res, 201, item);
+    } catch {
+      return sendJSON(res, 400, { error: 'Dados inválidos' });
+    }
+  }
+
+  if (pathname.startsWith('/api/catalog/') && req.method === 'PATCH') {
+    try {
+      const id = pathname.split('/').pop();
+      const body = await parseBody(req);
+      const db = readDB();
+      const idx = db.catalog.findIndex(c => c.id === id);
+      if (idx === -1) return sendJSON(res, 404, { error: 'Não encontrado' });
+      if (body.name !== undefined) db.catalog[idx].name = String(body.name).trim();
+      if (body.cat !== undefined) db.catalog[idx].cat = String(body.cat);
+      if (body.price !== undefined) db.catalog[idx].price = Number(body.price);
+      if (body.unit !== undefined) db.catalog[idx].unit = String(body.unit).trim();
+      writeDB(db);
+      return sendJSON(res, 200, db.catalog[idx]);
+    } catch {
+      return sendJSON(res, 400, { error: 'Dados inválidos' });
+    }
+  }
+
+  if (pathname.startsWith('/api/catalog/') && req.method === 'DELETE') {
+    const id = pathname.split('/').pop();
+    const db = readDB();
+    db.catalog = db.catalog.filter(c => c.id !== id);
+    writeDB(db);
+    return sendJSON(res, 200, { ok: true });
   }
 
   if (pathname === '/api/admin/login' && req.method === 'POST') {

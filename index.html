@@ -220,6 +220,7 @@
                   <option>Montagem de Lâmpadas</option>
                   <option>Venda de Material Elétrico e Eletrónico</option>
                   <option>Venda de Material e Equipamentos de Segurança</option>
+                  <option>Venda de Equipamento de Segurança Individual (EPI)</option>
                 </select>
               </div>
             </div>
@@ -306,6 +307,70 @@
           </div>
         </div>
       </div>
+
+      <!-- Galeria de Trabalhos Realizados & Testemunhos -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-[var(--border)] pb-3">
+          <div>
+            <h3 class="text-base font-bold">Trabalhos Realizados em Xai-Xai &amp; Gaza</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Qualidade técnica comprovada em instalações elétricas, geradores, energia solar e segurança.</p>
+          </div>
+          <a href="#form-participacao" class="text-xs font-semibold text-[var(--primary)] hover:underline">Solicitar Visita Técnica →</a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden flex flex-col">
+            <img src="galeria-quadro.jpg" alt="Montagem de Quadro Elétrico Industrial" class="w-full h-44 object-cover" />
+            <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between text-xs">
+              <div>
+                <div class="font-bold text-sm">Quadros Elétricos &amp; Baixa Tensão</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Organização, proteção diferencial e balanceamento de fases para lojas e armazéns na Cidade Baixa.</p>
+              </div>
+              <button type="button" onclick="quickSelectService('Instalação de Sistemas Elétricos')" class="w-full py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]">Pedir Orçamento Semelhante</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden flex flex-col">
+            <img src="galeria-gerador.jpg" alt="Instalação de Gerador e Inversores Solares" class="w-full h-44 object-cover" />
+            <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between text-xs">
+              <div>
+                <div class="font-bold text-sm">Geradores ATS &amp; Sistemas Solares</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Arranque automático, inversores híbridos e bancos de baterias instalados na Praia de Xai-Xai e Chongoene.</p>
+              </div>
+              <button type="button" onclick="quickSelectService('Instalação de Grupo Gerador')" class="w-full py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]">Pedir Orçamento Semelhante</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--content)] overflow-hidden flex flex-col">
+            <img src="galeria-cctv.jpg" alt="Câmaras CCTV e Cerca Elétrica" class="w-full h-44 object-cover" />
+            <div class="p-3.5 space-y-2 flex-1 flex flex-col justify-between text-xs">
+              <div>
+                <div class="font-bold text-sm">CCTV, Cerca Elétrica &amp; EPI</div>
+                <p class="text-[var(--muted-foreground)] mt-1">Vigilância por telemóvel, cercas eletrificadas e fornecimento de equipamento de proteção individual (EPI).</p>
+              </div>
+              <button type="button" onclick="quickSelectService('Venda de Material e Equipamentos de Segurança')" class="w-full py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-semibold hover:border-[var(--primary)]">Pedir Orçamento Semelhante</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-[var(--border)] text-xs">
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold">★★★★★ "Resposta rápida à noite"</div>
+            <p class="text-[var(--muted-foreground)] mt-1">"Tivemos curto-circuito no restaurante na Praia de Xai-Xai e a equipa resolveu na mesma hora."</p>
+            <div class="mt-1.5 font-medium">— Carlos M., Praia de Xai-Xai</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold">★★★★★ "Gerador e Solar impecáveis"</div>
+            <p class="text-[var(--muted-foreground)] mt-1">"Instalaram o quadro automático ATS e as câmaras no nosso armazém com material certificado."</p>
+            <div class="mt-1.5 font-medium">— Armazéns Gaza, Cidade Baixa</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--content)] border border-[var(--border)]">
+            <div class="font-semibold">★★★★★ "Equipa séria e pontual"</div>
+            <p class="text-[var(--muted-foreground)] mt-1">"Comprámos botas isolantes, capacetes e disjuntores com entrega rápida em Patrice Lumumba."</p>
+            <div class="mt-1.5 font-medium">— Helena S., Patrice Lumumba</div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 2: LOJA & MATERIAIS -->
@@ -322,6 +387,7 @@
           <button data-cat="Elétrico & Industrial" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Elétrico &amp; Industrial</button>
           <button data-cat="Automação & Geradores" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Automação &amp; Geradores</button>
           <button data-cat="Equipamentos de Segurança" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Equipamentos de Segurança</button>
+          <button data-cat="Segurança Individual (EPI)" class="cat-btn px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)]">Segurança Individual (EPI)</button>
         </div>
       </div>
 
@@ -456,13 +522,16 @@
           </div>
         </div>
 
-        <!-- Admin Sub-tabs: Avarias / Materiais -->
-        <div class="flex items-center gap-2 border-b border-[var(--border)] pb-2">
+        <!-- Admin Sub-tabs: Avarias / Materiais / Catálogo -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2">
           <button type="button" id="subtab-avarias" onclick="setAdminSubtab('avarias')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
             Avarias &amp; Serviços
           </button>
           <button type="button" id="subtab-materiais" onclick="setAdminSubtab('materiais')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">
             Materiais &amp; Encomendas (<span id="orders-count">0</span>)
+          </button>
+          <button type="button" id="subtab-catalogo" onclick="setAdminSubtab('catalogo')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">
+            Catálogo &amp; Preços (<span id="catalog-count">0</span>)
           </button>
         </div>
 
@@ -498,6 +567,38 @@
 
         <div id="admin-materiais-view" class="hidden space-y-3">
           <div id="admin-orders-list" class="space-y-3"></div>
+        </div>
+
+        <div id="admin-catalogo-view" class="hidden space-y-4">
+          <form id="admin-catalog-form" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 items-end shadow-sm">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-medium mb-1" for="cat-add-name">Novo Produto / Equipamento EPI *</label>
+              <input id="cat-add-name" type="text" required placeholder="Ex: Botas Dielétricas / Disjuntor" class="w-full px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium mb-1" for="cat-add-cat">Categoria</label>
+              <select id="cat-add-cat" class="w-full px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+                <option>Elétrico &amp; Industrial</option>
+                <option>Automação &amp; Geradores</option>
+                <option>Equipamentos de Segurança</option>
+                <option>Segurança Individual (EPI)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-xs font-medium mb-1" for="cat-add-price">Preço (MZN) *</label>
+                <input id="cat-add-price" type="number" min="1" required placeholder="1500" class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium mb-1" for="cat-add-unit">Unid.</label>
+                <input id="cat-add-unit" type="text" value="unid" required class="w-full px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs" />
+              </div>
+            </div>
+            <button type="submit" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              + Adicionar
+            </button>
+          </form>
+          <div id="admin-catalog-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
@@ -554,14 +655,25 @@
     </div>
   </footer>
 
+  <!-- Botão Flutuante de Emergência 24/7 -->
+  <div class="fixed bottom-4 right-4 z-40 flex flex-col sm:flex-row gap-2">
+    <a href="tel:+258872669869" class="px-3.5 py-2.5 rounded-full bg-slate-900 text-amber-400 text-xs font-bold shadow-lg border border-amber-500/40 hover:opacity-95 flex items-center gap-1.5">
+      <span>📞</span> Ligar 24/7
+    </a>
+    <a href="https://wa.me/258835802495?text=Ol%C3%A1%20BDZ%20Servi%C3%A7os%2C%20preciso%20de%20assist%C3%AAncia%20el%C3%A9trica%20em%20Xai-Xai." target="_blank" rel="noopener" class="px-3.5 py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold shadow-lg hover:opacity-95 flex items-center gap-1.5">
+      <span>💬</span> WhatsApp 835 802 495
+    </a>
+  </div>
+
   <script>
     const STORAGE_KEY = 'bdz_tickets_v1';
     const ORDERS_KEY = 'bdz_orders_v1';
     const CART_KEY = 'bdz_cart_v1';
+    const CATALOG_KEY = 'bdz_catalog_v1';
     const ADMIN_PIN = '2026';
     let USE_API = false;
 
-    const CATALOG = [
+    const DEFAULT_CATALOG = [
       { id: 'm1', name: 'Disjuntor Diferencial Trifásico 63A', cat: 'Elétrico & Industrial', price: 2850, unit: 'unid' },
       { id: 'm2', name: 'Cabo Elétrico NYY 4x10mm (Rolo 50m)', cat: 'Elétrico & Industrial', price: 14500, unit: 'rolo' },
       { id: 'm3', name: 'Projetor LED Industrial 100W IP66', cat: 'Elétrico & Industrial', price: 1950, unit: 'unid' },
@@ -569,8 +681,14 @@
       { id: 'm5', name: 'Quadro Automático ATS para Gerador 30kVA', cat: 'Automação & Geradores', price: 22500, unit: 'unid' },
       { id: 'm6', name: 'Motor Automatismo Portão Deslizante 600kg', cat: 'Automação & Geradores', price: 16800, unit: 'kit' },
       { id: 'm7', name: 'Kit 4 Câmaras CCTV Full HD + DVR 1TB', cat: 'Equipamentos de Segurança', price: 18500, unit: 'kit' },
-      { id: 'm8', name: 'Cerca Elétrica Residencial (Central + 100m)', cat: 'Equipamentos de Segurança', price: 14200, unit: 'kit' }
+      { id: 'm8', name: 'Cerca Elétrica Residencial (Central + 100m)', cat: 'Equipamentos de Segurança', price: 14200, unit: 'kit' },
+      { id: 'e1', name: 'Capacete de Segurança Elétrica (Classe E - 20kV)', cat: 'Segurança Individual (EPI)', price: 950, unit: 'unid' },
+      { id: 'e2', name: 'Botas de Segurança Isolantes Dielétricas', cat: 'Segurança Individual (EPI)', price: 3200, unit: 'par' },
+      { id: 'e3', name: 'Luvas Isolantes de Alta Tensão (1000V / 5000V)', cat: 'Segurança Individual (EPI)', price: 2450, unit: 'par' },
+      { id: 'e4', name: 'Arnês de Segurança Anti-Queda (Trabalho em Altura)', cat: 'Segurança Individual (EPI)', price: 4800, unit: 'unid' },
+      { id: 'e5', name: 'Colete Refletor + Óculos de Proteção', cat: 'Segurança Individual (EPI)', price: 750, unit: 'kit' }
     ];
+    let CATALOG = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
 
     const TEAMS = [
       'Equipa 1 (Alfa - Cidade Baixa & Praia)',
@@ -589,6 +707,8 @@
         renderTeamBoard();
         renderAdminTickets();
         renderAdminOrders();
+        renderAdminCatalog();
+        renderCatalog();
       };
       if (window.EventSource) {
         const es = new EventSource('/api/events');
@@ -618,13 +738,18 @@
       if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Modo Local — Envio direto WhatsApp (835 802 495)';
       try { TICKETS_CACHE = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { TICKETS_CACHE = []; }
       try { ORDERS_CACHE = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { ORDERS_CACHE = []; }
+      try {
+        const savedCat = JSON.parse(localStorage.getItem(CATALOG_KEY) || 'null');
+        if (Array.isArray(savedCat) && savedCat.length) CATALOG = savedCat;
+      } catch {}
     }
 
     async function refreshFromAPI() {
       if (!USE_API) return;
-      const [tRes, oRes] = await Promise.all([fetch('/api/tickets'), fetch('/api/orders')]);
+      const [tRes, oRes, cRes] = await Promise.all([fetch('/api/tickets'), fetch('/api/orders'), fetch('/api/catalog')]);
       if (tRes.ok) TICKETS_CACHE = await tRes.json();
       if (oRes.ok) ORDERS_CACHE = await oRes.json();
+      if (cRes.ok) CATALOG = await cRes.json();
     }
 
     function getTickets() { return TICKETS_CACHE; }
@@ -642,7 +767,7 @@
           : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]';
       });
       if (tabId === 'equipa') refreshFromAPI().then(renderTeamBoard);
-      if (tabId === 'admin') refreshFromAPI().then(() => { renderAdminTickets(); renderAdminOrders(); });
+      if (tabId === 'admin') refreshFromAPI().then(() => { renderAdminTickets(); renderAdminOrders(); renderAdminCatalog(); });
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -686,8 +811,10 @@
       document.getElementById('success-code').textContent = ticket.code;
 
       const msg = `*BANDZIMETRO - NOVA PARTICIPAÇÃO (${ticket.code})*%0ACliente: ${encodeURIComponent(ticket.nome)}%0ATelefone: ${encodeURIComponent(ticket.telefone)}%0ABairro: ${encodeURIComponent(ticket.bairro)}%0AServiço: ${encodeURIComponent(ticket.servico)}%0AUrgência: ${encodeURIComponent(ticket.urgencia)}%0AReferência: ${encodeURIComponent(ticket.referencia || '-')}%0ADescrição: ${encodeURIComponent(ticket.descricao)}`;
-      document.getElementById('success-wa-link').href = `https://wa.me/258835802495?text=${msg}`;
+      const waUrl = `https://wa.me/258835802495?text=${msg}`;
+      document.getElementById('success-wa-link').href = waUrl;
       document.getElementById('success-mail-link').href = `mailto:albasinoarlome@gmail.com?subject=${encodeURIComponent('Participação ' + ticket.code + ' - ' + ticket.bairro)}&body=${msg.replace(/%0A/g, '%0D%0A')}`;
+      window.open(waUrl, '_blank');
     });
 
     function copySuccessCode() { navigator.clipboard?.writeText(lastCode); }
@@ -910,6 +1037,7 @@
         await refreshFromAPI();
         renderAdminTickets();
         renderAdminOrders();
+        renderAdminCatalog();
       } else {
         err.textContent = 'E-mail ou PIN incorreto. Use albasinoarlome@gmail.com e PIN 2026.';
         err.classList.remove('hidden');
@@ -923,12 +1051,81 @@
     function setAdminSubtab(tab) {
       document.getElementById('admin-avarias-view').classList.toggle('hidden', tab !== 'avarias');
       document.getElementById('admin-materiais-view').classList.toggle('hidden', tab !== 'materiais');
-      document.getElementById('subtab-avarias').className = tab === 'avarias'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
-      document.getElementById('subtab-materiais').className = tab === 'materiais'
-        ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]'
-        : 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
+      document.getElementById('admin-catalogo-view').classList.toggle('hidden', tab !== 'catalogo');
+      const activeCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idleCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
+      document.getElementById('subtab-avarias').className = tab === 'avarias' ? activeCls : idleCls;
+      document.getElementById('subtab-materiais').className = tab === 'materiais' ? activeCls : idleCls;
+      document.getElementById('subtab-catalogo').className = tab === 'catalogo' ? activeCls : idleCls;
+      if (tab === 'catalogo') renderAdminCatalog();
+    }
+
+    function renderAdminCatalog() {
+      const countEl = document.getElementById('catalog-count');
+      if (countEl) countEl.textContent = CATALOG.length;
+      const box = document.getElementById('admin-catalog-list');
+      if (!box) return;
+      box.innerHTML = CATALOG.map(item => `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
+          <div class="min-w-0">
+            <div class="font-bold">${item.name}</div>
+            <div class="text-[var(--muted-foreground)]">${item.cat} • / ${item.unit}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="edit-price-${item.id}" type="number" value="${item.price}" class="w-24 px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-mono" />
+            <button type="button" onclick="updateCatalogPrice('${item.id}')" class="px-2.5 py-1 rounded bg-slate-900 text-amber-400 font-semibold">Guardar Preço</button>
+            <button type="button" onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)]">Remover</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('admin-catalog-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const payload = {
+        name: document.getElementById('cat-add-name').value.trim(),
+        cat: document.getElementById('cat-add-cat').value,
+        price: Number(document.getElementById('cat-add-price').value),
+        unit: document.getElementById('cat-add-unit').value.trim() || 'unid'
+      };
+      if (USE_API) {
+        await fetch('/api/catalog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        await refreshFromAPI();
+      } else {
+        CATALOG.unshift({ id: 'p' + Date.now().toString(36), ...payload });
+        localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
+      }
+      e.target.reset();
+      document.getElementById('cat-add-unit').value = 'unid';
+      renderCatalog();
+      renderAdminCatalog();
+    });
+
+    async function updateCatalogPrice(id) {
+      const price = Number(document.getElementById('edit-price-' + id).value);
+      if (!price || price < 1) return;
+      if (USE_API) {
+        await fetch('/api/catalog/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price }) });
+        await refreshFromAPI();
+      } else {
+        const it = CATALOG.find(c => c.id === id);
+        if (it) it.price = price;
+        localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
+      }
+      renderCatalog();
+      renderAdminCatalog();
+    }
+
+    async function deleteCatalogItem(id) {
+      if (USE_API) {
+        await fetch('/api/catalog/' + id, { method: 'DELETE' });
+        await refreshFromAPI();
+      } else {
+        CATALOG = CATALOG.filter(c => c.id !== id);
+        localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
+      }
+      renderCatalog();
+      renderAdminCatalog();
     }
 
     async function assignTeam(id, team) {
