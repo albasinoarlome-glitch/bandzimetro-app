@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bandzimetro-v5';
+const CACHE_NAME = 'bandzimetro-v6';
 const ASSETS = [
   './',
   './index.html',
