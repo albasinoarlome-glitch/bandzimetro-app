@@ -539,7 +539,7 @@
           </div>
         </div>
 
-        <!-- Admin Sub-tabs: Avarias / Materiais / Catálogo -->
+        <!-- Admin Sub-tabs: Avarias / Materiais / Catálogo / Relatórios -->
         <div class="flex flex-wrap items-center gap-2 border-b border-[var(--border)] pb-2">
           <button type="button" id="subtab-avarias" onclick="setAdminSubtab('avarias')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
             Avarias &amp; Serviços
@@ -549,6 +549,9 @@
           </button>
           <button type="button" id="subtab-catalogo" onclick="setAdminSubtab('catalogo')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">
             Catálogo &amp; Preços (<span id="catalog-count">0</span>)
+          </button>
+          <button type="button" id="subtab-relatorios" onclick="setAdminSubtab('relatorios')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">
+            📊 Relatórios &amp; Gráficos
           </button>
         </div>
 
@@ -616,6 +619,54 @@
             </button>
           </form>
           <div id="admin-catalog-list" class="space-y-2"></div>
+        </div>
+
+        <div id="admin-relatorios-view" class="hidden space-y-5">
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div>
+              <h3 class="text-sm font-bold">Relatórios Automáticos em Tempo Real</h3>
+              <p class="text-xs text-[var(--muted-foreground)]">Atualizados automaticamente com os dados do Google Sheets e do Catálogo.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="window.print()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)]">
+                Imprimir / Guardar PDF
+              </button>
+              <button type="button" onclick="exportExcelCSV()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+                Exportar Excel (CSV)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm">
+              <div>
+                <h4 class="text-sm font-bold">Distribuição de Avarias por Urgência e Estado</h4>
+                <p id="rep-urgency-sub" class="text-xs text-[var(--muted-foreground)]">Total de 0 registos</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Pendente</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500 inline-block"></span> Em Curso / Alocada</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-600 inline-block"></span> Resolvido</span>
+              </div>
+              <div id="rep-urgency-chart" class="space-y-3 pt-1"></div>
+            </div>
+
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm">
+              <div>
+                <h4 class="text-sm font-bold">Valor Comercial do Catálogo por Categoria</h4>
+                <p id="rep-catalog-sub" class="text-xs text-[var(--muted-foreground)]">Valor total do portfólio: 0 MZN</p>
+              </div>
+              <div id="rep-catalog-chart" class="space-y-3 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 shadow-sm">
+            <div>
+              <h4 class="text-sm font-bold">Ocorrências por Bairro</h4>
+              <p id="rep-bairro-sub" class="text-xs text-[var(--muted-foreground)]">Distribuição geográfica em Xai-Xai e região</p>
+            </div>
+            <div id="rep-bairro-chart" class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -824,6 +875,7 @@
       renderAdminTickets();
       renderAdminOrders();
       renderAdminCatalog();
+      renderAdminReports();
       renderCatalog();
     }
 
@@ -944,7 +996,7 @@
           : 'tab-btn px-3 py-1.5 rounded-lg text-xs font-medium transition-colors border border-[var(--border)] hover:bg-[var(--content)]';
       });
       if (tabId === 'equipa') refreshFromAPI().then(renderTeamBoard);
-      if (tabId === 'admin') refreshFromAPI().then(() => { renderAdminTickets(); renderAdminOrders(); renderAdminCatalog(); });
+      if (tabId === 'admin') refreshFromAPI().then(() => { renderAdminTickets(); renderAdminOrders(); renderAdminCatalog(); renderAdminReports(); });
     }
     document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
@@ -1253,6 +1305,7 @@
         renderAdminTickets();
         renderAdminOrders();
         renderAdminCatalog();
+        renderAdminReports();
       } else {
         err.textContent = 'E-mail ou PIN incorreto. Use albasinoarlome@gmail.com e PIN 2026.';
         err.classList.remove('hidden');
@@ -1267,12 +1320,122 @@
       document.getElementById('admin-avarias-view').classList.toggle('hidden', tab !== 'avarias');
       document.getElementById('admin-materiais-view').classList.toggle('hidden', tab !== 'materiais');
       document.getElementById('admin-catalogo-view').classList.toggle('hidden', tab !== 'catalogo');
+      document.getElementById('admin-relatorios-view').classList.toggle('hidden', tab !== 'relatorios');
       const activeCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]';
       const idleCls = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--card)]';
       document.getElementById('subtab-avarias').className = tab === 'avarias' ? activeCls : idleCls;
       document.getElementById('subtab-materiais').className = tab === 'materiais' ? activeCls : idleCls;
       document.getElementById('subtab-catalogo').className = tab === 'catalogo' ? activeCls : idleCls;
+      document.getElementById('subtab-relatorios').className = tab === 'relatorios' ? activeCls : idleCls;
       if (tab === 'catalogo') renderAdminCatalog();
+      if (tab === 'relatorios') renderAdminReports();
+    }
+
+    function renderAdminReports() {
+      const tickets = getTickets();
+      const urgSub = document.getElementById('rep-urgency-sub');
+      const urgBox = document.getElementById('rep-urgency-chart');
+      if (urgSub && urgBox) {
+        const pendTotal = tickets.filter(t => t.estado === 'Pendente').length;
+        const cursoTotal = tickets.filter(t => t.estado === 'Equipa Alocada' || t.estado === 'Em Execução').length;
+        const resTotal = tickets.filter(t => t.estado === 'Resolvido').length;
+        urgSub.textContent = `Total de ${tickets.length} registos (${pendTotal} Pendentes, ${cursoTotal} Em Curso, ${resTotal} Resolvidos)`;
+
+        const urgencies = [
+          'Emergência Elétrica (Curto-circuito / Falha total)',
+          'Urgente (Mesmo dia)',
+          'Normal (Agendamento)'
+        ];
+        const rows = urgencies.map(u => {
+          const list = tickets.filter(t => t.urgencia === u);
+          return {
+            label: u,
+            pendente: list.filter(t => t.estado === 'Pendente').length,
+            curso: list.filter(t => t.estado === 'Equipa Alocada' || t.estado === 'Em Execução').length,
+            resolvido: list.filter(t => t.estado === 'Resolvido').length,
+            total: list.length
+          };
+        });
+        const maxU = Math.max(1, ...rows.map(r => r.total));
+        urgBox.innerHTML = rows.map(r => {
+          const wP = (r.pendente / maxU) * 100;
+          const wC = (r.curso / maxU) * 100;
+          const wR = (r.resolvido / maxU) * 100;
+          return `
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium truncate">${escHtml(r.label)}</span>
+                <span class="font-mono text-[var(--muted-foreground)] shrink-0">${r.total}</span>
+              </div>
+              <div class="w-full h-6 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden flex">
+                ${r.pendente ? `<div style="width:${wP}%" class="bg-rose-500 text-white text-[11px] font-bold flex items-center justify-center">${r.pendente}</div>` : ''}
+                ${r.curso ? `<div style="width:${wC}%" class="bg-amber-500 text-white text-[11px] font-bold flex items-center justify-center">${r.curso}</div>` : ''}
+                ${r.resolvido ? `<div style="width:${wR}%" class="bg-emerald-600 text-white text-[11px] font-bold flex items-center justify-center">${r.resolvido}</div>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const catSub = document.getElementById('rep-catalog-sub');
+      const catBox = document.getElementById('rep-catalog-chart');
+      if (catSub && catBox) {
+        const byCat = {};
+        let grandTotal = 0;
+        CATALOG.forEach(item => {
+          const cat = item.cat || 'Outros';
+          if (!byCat[cat]) byCat[cat] = { total: 0, count: 0 };
+          byCat[cat].total += Number(item.price || 0);
+          byCat[cat].count += 1;
+          grandTotal += Number(item.price || 0);
+        });
+        const entries = Object.entries(byCat).sort((a, b) => b[1].total - a[1].total);
+        catSub.textContent = `Valor total do portfólio: ${grandTotal.toLocaleString('pt-PT')} MZN (${CATALOG.length} itens distribuídos por ${entries.length} categorias)`;
+        const maxCat = Math.max(1, ...entries.map(e => e[1].total));
+        catBox.innerHTML = entries.map(([cat, info]) => {
+          const w = (info.total / maxCat) * 100;
+          return `
+            <div class="space-y-1 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-medium truncate">${escHtml(cat)}</span>
+                <span class="font-bold shrink-0">${info.total.toLocaleString('pt-PT')} MZN <span class="font-normal text-[var(--muted-foreground)]">(${info.count} itens)</span></span>
+              </div>
+              <div class="w-full h-5 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                <div style="width:${w}%" class="h-full bg-slate-700"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const bBox = document.getElementById('rep-bairro-chart');
+      if (bBox) {
+        const byBairro = {};
+        tickets.forEach(t => {
+          const b = t.bairro || 'Não especificado';
+          byBairro[b] = (byBairro[b] || 0) + 1;
+        });
+        const bEntries = Object.entries(byBairro).sort((a, b) => b[1] - a[1]);
+        if (!bEntries.length) {
+          bBox.innerHTML = '<div class="text-xs text-[var(--muted-foreground)]">Sem ocorrências registadas ainda.</div>';
+        } else {
+          const maxB = Math.max(1, ...bEntries.map(e => e[1]));
+          bBox.innerHTML = bEntries.map(([b, count]) => {
+            const w = (count / maxB) * 100;
+            return `
+              <div class="space-y-1 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium truncate">${escHtml(b)}</span>
+                  <span class="font-bold">${count}</span>
+                </div>
+                <div class="w-full h-3.5 rounded bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+                  <div style="width:${w}%" class="h-full bg-[var(--primary)]"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
     }
 
     function renderAdminCatalog() {
