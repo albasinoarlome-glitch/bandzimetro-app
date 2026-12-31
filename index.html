@@ -494,6 +494,9 @@
             </div>
           </div>
           <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="manualAdminRefresh()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+              Atualizar Lista
+            </button>
             <button type="button" onclick="seedExamples()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] hover:bg-[var(--content)]">
               Gerar Exemplos Xai-Xai
             </button>
@@ -501,6 +504,14 @@
               Sair
             </button>
           </div>
+        </div>
+
+        <div id="admin-local-warning" class="hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs space-y-1">
+          <div class="font-bold text-amber-700 dark:text-amber-300">Modo Local ativo (sem base de dados partilhada)</div>
+          <p class="text-[var(--muted-foreground)]">
+            Neste momento, as avarias enviadas por outros telemóveis não entram aqui porque o site está no GitHub Pages sem URL de backend ligado.
+            Para ativar a base de dados partilhada + backup automático em <strong>albasinoarlome@gmail.com</strong>, siga os passos do ficheiro <code>google-apps-script.js</code> e cole o URL em <code>APPS_SCRIPT_URL</code> no <code>index.html</code>.
+          </p>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -666,12 +677,49 @@
   </div>
 
   <script>
+    // Cole aqui o URL do Google Apps Script (/exec) para ligar o Google Sheets + Backup por E-mail no GitHub Pages:
+    const APPS_SCRIPT_URL = '';
+    // Opcional: URL de um servidor Node (ex: https://bdz-servicos.onrender.com) se não usar Apps Script:
+    const BACKEND_URL = '';
+
     const STORAGE_KEY = 'bdz_tickets_v1';
     const ORDERS_KEY = 'bdz_orders_v1';
     const CART_KEY = 'bdz_cart_v1';
     const CATALOG_KEY = 'bdz_catalog_v1';
     const ADMIN_PIN = '2026';
     let USE_API = false;
+    let API_MODE = 'local'; // 'apps_script' | 'node_api' | 'local'
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function apiBase() {
+      return BACKEND_URL ? BACKEND_URL.replace(/\/+$/, '') : '';
+    }
+
+    async function callAppsScript(action, payload) {
+      if (!payload) {
+        const sep = APPS_SCRIPT_URL.includes('?') ? '&' : '?';
+        const res = await fetch(`${APPS_SCRIPT_URL}${sep}action=${encodeURIComponent(action)}&_=${Date.now()}`, {
+          cache: 'no-store'
+        });
+        if (!res.ok) throw new Error('Apps Script HTTP ' + res.status);
+        return await res.json();
+      }
+      const res = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action, ...payload })
+      });
+      if (!res.ok) throw new Error('Apps Script HTTP ' + res.status);
+      return await res.json();
+    }
 
     const DEFAULT_CATALOG = [
       { id: 'm1', name: 'Disjuntor Diferencial Trifásico 63A', cat: 'Elétrico & Industrial', price: 2850, unit: 'unid' },
@@ -701,41 +749,7 @@
     let TICKETS_CACHE = [];
     let ORDERS_CACHE = [];
 
-    function startRealtimeSync() {
-      const syncNow = async () => {
-        await refreshFromAPI();
-        renderTeamBoard();
-        renderAdminTickets();
-        renderAdminOrders();
-        renderAdminCatalog();
-        renderCatalog();
-      };
-      if (window.EventSource) {
-        const es = new EventSource('/api/events');
-        es.onmessage = ev => {
-          try {
-            const d = JSON.parse(ev.data);
-            if (d.type === 'update') syncNow();
-          } catch {}
-        };
-      }
-      setInterval(syncNow, 5000);
-    }
-
-    async function initDataLayer() {
-      const badge = document.getElementById('sync-status');
-      try {
-        const res = await fetch('/api/health');
-        if (res.ok) {
-          USE_API = true;
-          await refreshFromAPI();
-          startRealtimeSync();
-          if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Tempo real ativo (albasinoarlome@gmail.com)';
-          return;
-        }
-      } catch {}
-      USE_API = false;
-      if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Modo Local — Envio direto WhatsApp (835 802 495)';
+    function loadLocalCache() {
       try { TICKETS_CACHE = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { TICKETS_CACHE = []; }
       try { ORDERS_CACHE = JSON.parse(localStorage.getItem(ORDERS_KEY) || '[]'); } catch { ORDERS_CACHE = []; }
       try {
@@ -744,12 +758,119 @@
       } catch {}
     }
 
+    function updateAdminModeBanner() {
+      const warn = document.getElementById('admin-local-warning');
+      if (warn) warn.classList.toggle('hidden', API_MODE !== 'local');
+    }
+
+    function syncAllViews() {
+      renderTeamBoard();
+      renderAdminTickets();
+      renderAdminOrders();
+      renderAdminCatalog();
+      renderCatalog();
+    }
+
+    function startRealtimeSync() {
+      const syncNow = async () => {
+        await refreshFromAPI();
+        syncAllViews();
+      };
+      if (API_MODE === 'node_api' && window.EventSource) {
+        const es = new EventSource(apiBase() + '/api/events');
+        es.onmessage = ev => {
+          try {
+            const d = JSON.parse(ev.data);
+            if (d.type === 'update') syncNow();
+          } catch {}
+        };
+      }
+      setInterval(syncNow, API_MODE === 'apps_script' ? 10000 : 5000);
+    }
+
+    async function initDataLayer() {
+      const badge = document.getElementById('sync-status');
+      loadLocalCache();
+
+      if (APPS_SCRIPT_URL.trim()) {
+        try {
+          const health = await callAppsScript('health');
+          if (health && health.ok) {
+            USE_API = true;
+            API_MODE = 'apps_script';
+            await refreshFromAPI();
+            startRealtimeSync();
+            updateAdminModeBanner();
+            if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Base partilhada + Backup E-mail ativos (albasinoarlome@gmail.com)';
+            return;
+          }
+        } catch {}
+      }
+
+      try {
+        const res = await fetch(apiBase() + '/api/health', { cache: 'no-store' });
+        if (res.ok) {
+          USE_API = true;
+          API_MODE = 'node_api';
+          await refreshFromAPI();
+          startRealtimeSync();
+          updateAdminModeBanner();
+          if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span> Tempo real ativo (albasinoarlome@gmail.com)';
+          return;
+        }
+      } catch {}
+
+      USE_API = false;
+      API_MODE = 'local';
+      updateAdminModeBanner();
+      if (badge) badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span> Modo Local — Envio direto WhatsApp (835 802 495)';
+
+      window.addEventListener('storage', ev => {
+        if ([STORAGE_KEY, ORDERS_KEY, CATALOG_KEY].includes(ev.key)) {
+          loadLocalCache();
+          syncAllViews();
+        }
+      });
+    }
+
     async function refreshFromAPI() {
-      if (!USE_API) return;
-      const [tRes, oRes, cRes] = await Promise.all([fetch('/api/tickets'), fetch('/api/orders'), fetch('/api/catalog')]);
-      if (tRes.ok) TICKETS_CACHE = await tRes.json();
-      if (oRes.ok) ORDERS_CACHE = await oRes.json();
-      if (cRes.ok) CATALOG = await cRes.json();
+      if (!USE_API) {
+        loadLocalCache();
+        return;
+      }
+      try {
+        if (API_MODE === 'apps_script') {
+          const data = await callAppsScript('all');
+          if (data && data.ok) {
+            if (Array.isArray(data.tickets)) {
+              TICKETS_CACHE = data.tickets;
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
+            }
+            if (Array.isArray(data.orders)) {
+              ORDERS_CACHE = data.orders;
+              localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS_CACHE));
+            }
+            if (Array.isArray(data.catalog) && data.catalog.length) {
+              CATALOG = data.catalog;
+              localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
+            }
+          }
+          return;
+        }
+        const [tRes, oRes, cRes] = await Promise.all([
+          fetch(apiBase() + '/api/tickets', { cache: 'no-store' }),
+          fetch(apiBase() + '/api/orders', { cache: 'no-store' }),
+          fetch(apiBase() + '/api/catalog', { cache: 'no-store' })
+        ]);
+        if (tRes.ok) TICKETS_CACHE = await tRes.json();
+        if (oRes.ok) ORDERS_CACHE = await oRes.json();
+        if (cRes.ok) CATALOG = await cRes.json();
+      } catch {}
+    }
+
+    async function manualAdminRefresh() {
+      await refreshFromAPI();
+      syncAllViews();
     }
 
     function getTickets() { return TICKETS_CACHE; }
@@ -789,16 +910,24 @@
         descricao: document.getElementById('f-descricao').value.trim()
       };
 
-      let ticket;
+      let ticket = null;
       if (USE_API) {
-        const res = await fetch('/api/tickets', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        ticket = await res.json();
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('createTicket', payload);
+            if (data && data.ok && data.ticket) ticket = data.ticket;
+          } else {
+            const res = await fetch(apiBase() + '/api/tickets', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) ticket = await res.json();
+          }
+          if (ticket) await refreshFromAPI();
+        } catch {}
+      }
+      if (!ticket) {
         const code = 'BDZ-2026-' + String(TICKETS_CACHE.length + 1).padStart(3, '0');
         ticket = { id: Date.now().toString(36), code, ...payload, estado: 'Pendente', equipa: '', diagnostico: '', material: '', createdAt: new Date().toLocaleString('pt-PT') };
         TICKETS_CACHE.unshift(ticket);
@@ -922,14 +1051,24 @@
       const telefone = document.getElementById('cart-telefone').value.trim();
       const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
 
+      let savedOrder = false;
       if (USE_API) {
-        await fetch('/api/orders', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ items: cart, total, delivery, cliente, telefone })
-        });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('createOrder', { items: cart, total, delivery, cliente, telefone });
+            savedOrder = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items: cart, total, delivery, cliente, telefone })
+            });
+            savedOrder = res.ok;
+          }
+          if (savedOrder) await refreshFromAPI();
+        } catch {}
+      }
+      if (!savedOrder) {
         ORDERS_CACHE.unshift({
           id: Date.now().toString(36),
           code: 'ENC-2026-' + String(ORDERS_CACHE.length + 1).padStart(3, '0'),
@@ -997,14 +1136,24 @@
         diagnostico: document.getElementById('m-diagnostico').value.trim(),
         material: document.getElementById('m-material').value.trim()
       };
+      let updated = false;
       if (USE_API) {
-        await fetch('/api/tickets/' + id, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(patch)
-        });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('updateTicket', { id, ...patch });
+            updated = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/tickets/' + id, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(patch)
+            });
+            updated = res.ok;
+          }
+          if (updated) await refreshFromAPI();
+        } catch {}
+      }
+      if (!updated) {
         const idx = TICKETS_CACHE.findIndex(x => x.id === id);
         if (idx !== -1) Object.assign(TICKETS_CACHE[idx], patch);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
@@ -1021,12 +1170,21 @@
       const err = document.getElementById('admin-login-err');
       let ok = false;
       if (USE_API) {
-        const res = await fetch('/api/admin/login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, pin })
-        });
-        ok = res.ok;
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('adminLogin', { email, pin });
+            ok = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/admin/login', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ email, pin })
+            });
+            ok = res.ok;
+          }
+        } catch {
+          ok = (email === 'albasinoarlome@gmail.com' && pin === ADMIN_PIN);
+        }
       } else {
         ok = (email === 'albasinoarlome@gmail.com' && pin === ADMIN_PIN);
       }
@@ -1034,6 +1192,7 @@
         err.classList.add('hidden');
         document.getElementById('admin-login-card').classList.add('hidden');
         document.getElementById('admin-dashboard').classList.remove('hidden');
+        updateAdminModeBanner();
         await refreshFromAPI();
         renderAdminTickets();
         renderAdminOrders();
@@ -1068,13 +1227,13 @@
       box.innerHTML = CATALOG.map(item => `
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 flex flex-wrap items-center justify-between gap-3 text-xs shadow-sm">
           <div class="min-w-0">
-            <div class="font-bold">${item.name}</div>
-            <div class="text-[var(--muted-foreground)]">${item.cat} • / ${item.unit}</div>
+            <div class="font-bold">${escHtml(item.name)}</div>
+            <div class="text-[var(--muted-foreground)]">${escHtml(item.cat)} • / ${escHtml(item.unit)}</div>
           </div>
           <div class="flex items-center gap-2">
-            <input id="edit-price-${item.id}" type="number" value="${item.price}" class="w-24 px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-mono" />
-            <button type="button" onclick="updateCatalogPrice('${item.id}')" class="px-2.5 py-1 rounded bg-slate-900 text-amber-400 font-semibold">Guardar Preço</button>
-            <button type="button" onclick="deleteCatalogItem('${item.id}')" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)]">Remover</button>
+            <input id="edit-price-${escHtml(item.id)}" type="number" value="${Number(item.price)}" class="w-24 px-2 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-mono" />
+            <button type="button" onclick="updateCatalogPrice('${escHtml(item.id)}')" class="px-2.5 py-1 rounded bg-slate-900 text-amber-400 font-semibold">Guardar Preço</button>
+            <button type="button" onclick="deleteCatalogItem('${escHtml(item.id)}')" class="px-2.5 py-1 rounded border border-[var(--border)] text-[var(--error)] hover:bg-[var(--content)]">Remover</button>
           </div>
         </div>
       `).join('');
@@ -1088,10 +1247,20 @@
         price: Number(document.getElementById('cat-add-price').value),
         unit: document.getElementById('cat-add-unit').value.trim() || 'unid'
       };
+      let saved = false;
       if (USE_API) {
-        await fetch('/api/catalog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('addCatalog', payload);
+            saved = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/catalog', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+            saved = res.ok;
+          }
+          if (saved) await refreshFromAPI();
+        } catch {}
+      }
+      if (!saved) {
         CATALOG.unshift({ id: 'p' + Date.now().toString(36), ...payload });
         localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
       }
@@ -1104,10 +1273,20 @@
     async function updateCatalogPrice(id) {
       const price = Number(document.getElementById('edit-price-' + id).value);
       if (!price || price < 1) return;
+      let saved = false;
       if (USE_API) {
-        await fetch('/api/catalog/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price }) });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('updateCatalog', { id, price });
+            saved = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/catalog/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ price }) });
+            saved = res.ok;
+          }
+          if (saved) await refreshFromAPI();
+        } catch {}
+      }
+      if (!saved) {
         const it = CATALOG.find(c => c.id === id);
         if (it) it.price = price;
         localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
@@ -1117,10 +1296,20 @@
     }
 
     async function deleteCatalogItem(id) {
+      let saved = false;
       if (USE_API) {
-        await fetch('/api/catalog/' + id, { method: 'DELETE' });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('deleteCatalog', { id });
+            saved = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/catalog/' + id, { method: 'DELETE' });
+            saved = res.ok;
+          }
+          if (saved) await refreshFromAPI();
+        } catch {}
+      }
+      if (!saved) {
         CATALOG = CATALOG.filter(c => c.id !== id);
         localStorage.setItem(CATALOG_KEY, JSON.stringify(CATALOG));
       }
@@ -1132,14 +1321,24 @@
       const current = TICKETS_CACHE.find(x => x.id === id);
       const patch = { equipa: team };
       if (team && current && current.estado === 'Pendente') patch.estado = 'Equipa Alocada';
+      let saved = false;
       if (USE_API) {
-        await fetch('/api/tickets/' + id, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(patch)
-        });
-        await refreshFromAPI();
-      } else if (current) {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('updateTicket', { id, ...patch });
+            saved = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/tickets/' + id, {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(patch)
+            });
+            saved = res.ok;
+          }
+          if (saved) await refreshFromAPI();
+        } catch {}
+      }
+      if (!saved && current) {
         Object.assign(current, patch);
         localStorage.setItem(STORAGE_KEY, JSON.stringify(TICKETS_CACHE));
       }
@@ -1167,30 +1366,30 @@
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs shadow-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <strong class="font-mono text-sm">${t.code}</strong>
-              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${t.estado}</span>
-              <span class="text-[var(--muted-foreground)]">${t.createdAt}</span>
+              <strong class="font-mono text-sm">${escHtml(t.code)}</strong>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${escHtml(t.estado)}</span>
+              <span class="text-[var(--muted-foreground)]">${escHtml(t.createdAt)}</span>
             </div>
             <div class="flex items-center gap-2">
-              <a href="tel:${t.telefone}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">Ligar</a>
-              <a href="https://wa.me/258${t.telefone.replace(/\D/g, '')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">WhatsApp</a>
+              <a href="tel:${escHtml(t.telefone)}" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">Ligar</a>
+              <a href="https://wa.me/258${String(t.telefone || '').replace(/\D/g, '')}" target="_blank" rel="noopener" class="px-2.5 py-1 rounded border border-[var(--border)] hover:bg-[var(--content)]">WhatsApp</a>
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-            <div><strong>Cliente:</strong> ${t.nome} (${t.telefone})</div>
-            <div><strong>Bairro:</strong> ${t.bairro}</div>
-            <div><strong>Serviço:</strong> ${t.servico}</div>
+            <div><strong>Cliente:</strong> ${escHtml(t.nome)} (${escHtml(t.telefone)})</div>
+            <div><strong>Bairro:</strong> ${escHtml(t.bairro)}</div>
+            <div><strong>Serviço:</strong> ${escHtml(t.servico)}</div>
           </div>
-          <div class="text-[var(--muted-foreground)]">${t.descricao}</div>
+          <div class="text-[var(--muted-foreground)]">${escHtml(t.descricao)}</div>
           <div class="pt-2 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <span class="font-medium">Alocar Equipa:</span>
-              <select onchange="assignTeam('${t.id}', this.value)" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs">
+              <select onchange="assignTeam('${escHtml(t.id)}', this.value)" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs">
                 <option value="">-- Sem Equipa --</option>
-                ${TEAMS.map(tm => `<option value="${tm}" ${t.equipa === tm ? 'selected' : ''}>${tm}</option>`).join('')}
+                ${TEAMS.map(tm => `<option value="${escHtml(tm)}" ${t.equipa === tm ? 'selected' : ''}>${escHtml(tm)}</option>`).join('')}
               </select>
             </div>
-            ${t.diagnostico ? `<span><strong>Técnico:</strong> ${t.diagnostico}</span>` : ''}
+            ${t.diagnostico ? `<span><strong>Técnico:</strong> ${escHtml(t.diagnostico)}</span>` : ''}
           </div>
         </div>
       `).join('');
@@ -1207,21 +1406,31 @@
       box.innerHTML = orders.map(o => `
         <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2 text-xs shadow-sm">
           <div class="flex items-center justify-between">
-            <strong class="font-mono text-sm">${o.code}</strong>
-            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${o.estado}</span>
+            <strong class="font-mono text-sm">${escHtml(o.code)}</strong>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] font-medium">${escHtml(o.estado)}</span>
           </div>
-          <div><strong>Cliente:</strong> ${o.cliente} ${o.telefone ? '(' + o.telefone + ')' : ''} — <strong>${o.delivery}</strong></div>
-          <div class="text-[var(--muted-foreground)]">${o.items.map(i => `${i.qty}x ${i.name}`).join(', ')}</div>
+          <div><strong>Cliente:</strong> ${escHtml(o.cliente)} ${o.telefone ? '(' + escHtml(o.telefone) + ')' : ''} — <strong>${escHtml(o.delivery)}</strong></div>
+          <div class="text-[var(--muted-foreground)]">${(o.items || []).map(i => `${Number(i.qty)}x ${escHtml(i.name)}`).join(', ')}</div>
           <div class="font-bold">Total Estimado: ${Number(o.total).toLocaleString('pt-PT')} MZN</div>
         </div>
       `).join('');
     }
 
     async function seedExamples() {
+      let seeded = false;
       if (USE_API) {
-        await fetch('/api/seed', { method: 'POST' });
-        await refreshFromAPI();
-      } else {
+        try {
+          if (API_MODE === 'apps_script') {
+            const data = await callAppsScript('seed', {});
+            seeded = !!(data && data.ok);
+          } else {
+            const res = await fetch(apiBase() + '/api/seed', { method: 'POST' });
+            seeded = res.ok;
+          }
+          if (seeded) await refreshFromAPI();
+        } catch {}
+      }
+      if (!seeded) {
         const samples = [
           { id: 's1', code: 'BDZ-2026-001', nome: 'Restaurante Marés', telefone: '842211334', bairro: 'Praia de Xai-Xai', servico: 'Instalação de Grupo Gerador', urgencia: 'Urgente (Mesmo dia)', referencia: 'Av. Marginal', descricao: 'Manutenção e calibração de quadro ATS do gerador de 45kVA.', estado: 'Equipa Alocada', equipa: TEAMS[3], diagnostico: '', material: '', createdAt: '26/12/2026 09:15' },
           { id: 's2', code: 'BDZ-2026-002', nome: 'Maria Sitoe', telefone: '825544778', bairro: 'Patrice Lumumba', servico: 'Participação de Avaria Residencial', urgencia: 'Emergência Elétrica (Curto-circuito / Falha total)', referencia: 'Perto da Escola Secundária', descricao: 'Disjuntor geral a disparar sempre que se liga o termoacumulador.', estado: 'Pendente', equipa: '', diagnostico: '', material: '', createdAt: '26/12/2026 10:40' },

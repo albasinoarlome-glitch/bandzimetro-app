@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bandzimetro-v4';
+const CACHE_NAME = 'bandzimetro-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -24,7 +24,15 @@ self.addEventListener('activate', event => {
 });
 
 self.addEventListener('fetch', event => {
-  if (event.request.method !== 'GET' || event.request.url.includes('/api/')) return;
+  const url = event.request.url;
+  if (
+    event.request.method !== 'GET' ||
+    url.includes('/api/') ||
+    url.includes('script.google.com') ||
+    url.includes('googleusercontent.com')
+  ) {
+    return;
+  }
   event.respondWith(
     fetch(event.request).catch(() => caches.match(event.request))
   );
