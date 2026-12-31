@@ -55,6 +55,9 @@
         <a href="tel:+258872669869" class="font-medium text-white hover:underline">
           Chamada: 872 669 869
         </a>
+        <button type="button" id="btn-install-top" onclick="handleInstallClick()" class="px-2.5 py-1 rounded bg-amber-500 text-slate-950 font-bold hover:bg-amber-400 transition-colors">
+          📲 Baixar App
+        </button>
       </div>
     </div>
   </div>
@@ -121,6 +124,9 @@
               <a href="#form-participacao" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
                 Participar Avaria / Pedir Serviço
               </a>
+              <button type="button" id="btn-install-hero" onclick="handleInstallClick()" class="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-amber-400 border border-amber-500/40 hover:opacity-90">
+                📲 Instalar App no Telemóvel
+              </button>
               <a href="https://wa.me/258835802495?text=Ol%C3%A1%20Bandzimetro%2C%20preciso%20de%20assist%C3%AAncia%20t%C3%A9cnica%20em%20Xai-Xai." target="_blank" rel="noopener" class="px-4 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] hover:bg-[var(--content)]">
                 WhatsApp: 835 802 495
               </a>
@@ -649,6 +655,56 @@
           <button type="submit" class="px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">Guardar Resposta Técnica</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Instalar / Baixar App Bandzimetro -->
+  <div id="install-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--background)] p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <img src="icon-192.png" alt="Bandzimetro" class="w-9 h-9 rounded-lg border border-[var(--border)]" />
+          <div>
+            <h3 class="text-sm font-bold">Instalar App Bandzimetro</h3>
+            <p class="text-[11px] text-[var(--muted-foreground)]">Acesso rápido no ecrã inicial do seu telemóvel</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeInstallModal()" class="text-xs px-2 py-1 rounded border border-[var(--border)]">Fechar</button>
+      </div>
+
+      <div id="install-native-box" class="hidden rounded-lg border border-emerald-500/40 bg-emerald-500/10 p-3 space-y-2">
+        <p class="text-xs font-medium">O seu telemóvel suporta instalação direta em 1 clique:</p>
+        <button type="button" onclick="triggerNativeInstall()" class="w-full px-4 py-2.5 rounded-lg text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-700">
+          📲 Instalar Bandzimetro Agora
+        </button>
+      </div>
+
+      <div id="install-ios-box" class="hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5">
+        <div class="font-bold">Como instalar no iPhone / iPad (Safari):</div>
+        <p class="text-[var(--muted-foreground)]">1. Toque no ícone <strong>Partilhar</strong> (quadrado com seta para cima ⬆️) na barra do Safari.</p>
+        <p class="text-[var(--muted-foreground)]">2. Desça e toque em <strong>Adicionar ao Ecrã Principal</strong> → <strong>Adicionar</strong>.</p>
+      </div>
+
+      <div id="install-android-box" class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-xs space-y-1.5">
+        <div class="font-bold">Como instalar no Android (Chrome):</div>
+        <p class="text-[var(--muted-foreground)]">1. Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito do Chrome.</p>
+        <p class="text-[var(--muted-foreground)]">2. Toque em <strong>Instalar aplicação</strong> ou <strong>Adicionar ao ecrã principal</strong>.</p>
+      </div>
+
+      <div class="pt-2 border-t border-[var(--border)] flex items-center gap-3">
+        <img src="qr-bandzimetro.png" alt="QR Code Bandzimetro" class="w-16 h-16 rounded-lg border border-[var(--border)] bg-white p-1 shrink-0" />
+        <div class="flex-1 space-y-1.5 text-xs">
+          <div class="font-semibold">Partilhar com clientes:</div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="copyAppLink()" id="btn-copy-app-link" class="px-2.5 py-1.5 rounded border border-[var(--border)] hover:bg-[var(--content)] font-medium">
+              Copiar Link
+            </button>
+            <button type="button" onclick="shareAppWhatsApp()" class="px-2.5 py-1.5 rounded bg-emerald-600 text-white font-medium hover:bg-emerald-700">
+              Enviar no WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1484,6 +1540,88 @@
       window.open(`https://wa.me/258835802495?text=${header}${lines}`, '_blank');
     }
 
+    let deferredInstallPrompt = null;
+    const isStandaloneApp = () =>
+      window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+    function updateInstallButtons() {
+      const hide = isStandaloneApp();
+      ['btn-install-top', 'btn-install-hero'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('hidden', hide);
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const nativeBox = document.getElementById('install-native-box');
+      if (nativeBox) nativeBox.classList.remove('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredInstallPrompt = null;
+      closeInstallModal();
+      updateInstallButtons();
+    });
+
+    async function triggerNativeInstall() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try { await deferredInstallPrompt.userChoice; } catch {}
+      deferredInstallPrompt = null;
+      const nativeBox = document.getElementById('install-native-box');
+      if (nativeBox) nativeBox.classList.add('hidden');
+    }
+
+    function openInstallModal() {
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      const iosBox = document.getElementById('install-ios-box');
+      const androidBox = document.getElementById('install-android-box');
+      const nativeBox = document.getElementById('install-native-box');
+      if (iosBox) iosBox.classList.toggle('hidden', !isIOS);
+      if (androidBox) androidBox.classList.toggle('hidden', isIOS);
+      if (nativeBox) nativeBox.classList.toggle('hidden', !deferredInstallPrompt);
+      const m = document.getElementById('install-modal');
+      if (m) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      }
+    }
+
+    function closeInstallModal() {
+      const m = document.getElementById('install-modal');
+      if (m) {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    async function handleInstallClick() {
+      if (deferredInstallPrompt) {
+        await triggerNativeInstall();
+      } else {
+        openInstallModal();
+      }
+    }
+
+    function copyAppLink() {
+      const url = 'https://albasinoarlome-glitch.github.io/bandzimetro-app/';
+      navigator.clipboard?.writeText(url);
+      const btn = document.getElementById('btn-copy-app-link');
+      if (btn) {
+        btn.textContent = 'Link Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar Link'; }, 2000);
+      }
+    }
+
+    function shareAppWhatsApp() {
+      const url = 'https://albasinoarlome-glitch.github.io/bandzimetro-app/';
+      const text = encodeURIComponent('Instale o App da Bandzimetro Serviços para participar avarias ou encomendar materiais elétricos: ' + url);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    updateInstallButtons();
     initDataLayer().then(() => {
       renderCatalog();
       renderCart();
